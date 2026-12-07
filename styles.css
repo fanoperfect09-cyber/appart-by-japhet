@@ -15,3 +15,59 @@
 /* Logo officiel */
 .brand-logo{width:43px;height:43px;flex:0 0 43px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 2px 11px rgba(0,0,0,.18)}
 .brand-footer .brand-logo{box-shadow:none}
+
+/* Cartes services : le lien ne chevauche plus le texte */
+.service-card{display:flex;flex-direction:column;align-items:flex-start}
+.service-card p{margin-bottom:24px}
+.service-card .card-link{position:static;margin-top:auto}
+
+/* Logo dans la fenêtre de discussion */
+.chat-logo{width:56px;height:56px;margin-bottom:17px;border-radius:50%;object-fit:cover;background:#fff}
+
+/* Vidéo d'accueil : fenêtre ouverte par « Voir l'appartement » */
+.hero-video-teaser{display:none}
+.video-dialog{width:min(340px,calc(100% - 32px));padding:18px;color:#fff;background:#081f1a}
+.video-dialog-title{margin:0 28px 10px 0;color:var(--gold-pale);font-family:var(--mono);font-size:9px;letter-spacing:1.2px}
+.video-dialog .dialog-close{color:#fff}
+.video-dialog .short-frame{width:100%}
+
+/* Galerie photos */
+.gallery-track{position:absolute;z-index:0;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gallery-track::-webkit-scrollbar{display:none}
+.gallery-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;cursor:zoom-in;transition:none}
+.listing:hover .gallery-track img{transform:none}
+.listing[data-gallery] .listing-shade,.listing[data-gallery] .listing-tag,.listing[data-gallery] .listing-info,.listing[data-gallery] .listing-info-dark{pointer-events:none}
+.listing[data-gallery] .round-action{z-index:3}
+.gallery-nav{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:38px;height:38px;margin-top:-19px;padding:0 0 3px;border:0;border-radius:50%;color:#fff;background:rgba(7,24,20,.55);font-size:24px;line-height:1;backdrop-filter:blur(4px)}
+.gallery-nav:hover{color:var(--ink);background:var(--gold)}
+.gallery-prev{left:10px}
+.gallery-next{right:10px}
+.gallery-count{position:absolute;z-index:3;top:21px;right:21px;padding:5px 9px;color:#fff;background:rgba(7,24,20,.55);font-family:var(--mono);font-size:9px;letter-spacing:.6px}
+
+/* Photo en plein écran */
+.lightbox{width:min(900px,calc(100% - 20px));max-height:calc(100vh - 20px);padding:0;overflow:hidden;background:#04110e}
+.lightbox img{display:block;width:100%;max-height:calc(100vh - 20px);object-fit:contain}
+.lightbox .dialog-close{z-index:4;top:8px;right:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.lightbox .gallery-count{top:16px;right:auto;left:14px}
+
+/* Grille des offres : deux appartements en haut, voiture et terrain en dessous */
+.listing-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:none;grid-auto-rows:auto}
+.listing[data-category="voiture"]{grid-column:span 2}
+.listing{height:300px}
+.listing-large{grid-row:auto;height:560px}
+@media(max-width:800px){.listing-grid{grid-template-columns:1fr}.listing[data-category="voiture"]{grid-column:auto}.listing{height:270px}.listing-large{height:420px}}
+
+/* Voir plus + sections photos */
+.see-more{position:absolute;z-index:3;top:56px;left:21px;padding-bottom:2px;border-bottom:1px solid var(--gold);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.6px;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.listing[data-category="voiture"] .see-more{top:21px}
+.photo-section{padding-top:20px}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.photo-grid.cars{grid-template-columns:repeat(3,1fr)}
+.photo{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;background:#ddd}
+.photo-grid.cars .photo{aspect-ratio:1/1}
+.photo[hidden]{display:none}
+.photo img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .45s}
+.photo:hover img{transform:scale(1.04)}
+.photo figcaption{position:absolute;right:0;bottom:0;left:0;padding:28px 12px 10px;color:#fff;background:linear-gradient(0deg,rgba(7,23,19,.78),transparent);font-family:var(--mono);font-size:9px;letter-spacing:.5px;text-transform:uppercase;pointer-events:none}
+.photo-cta{display:flex;justify-content:center;margin-top:30px}
+@media(max-width:800px){.photo-grid,.photo-grid.cars{grid-template-columns:repeat(2,1fr);gap:10px}}

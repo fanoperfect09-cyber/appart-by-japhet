@@ -67,3 +67,66 @@ filters.forEach((filter) => filter.addEventListener('click', () => {
   const category = filter.dataset.filter;
   listings.forEach((listing) => listing.classList.toggle('hidden-listing', category !== 'all' && listing.dataset.category !== category));
 }));
+
+const videoDialog = document.querySelector('[data-video-dialog]');
+const videoFrame = videoDialog?.querySelector('iframe');
+document.querySelector('[data-open-video]')?.addEventListener('click', () => {
+  if (videoFrame) videoFrame.src = videoFrame.dataset.src;
+  openDialog(videoDialog);
+});
+videoDialog?.addEventListener('close', () => {
+  if (videoFrame) videoFrame.src = '';
+});
+
+const lightbox = document.querySelector('[data-lightbox]');
+const lightboxImg = lightbox.querySelector('[data-lightbox-img]');
+const lightboxCount = lightbox.querySelector('[data-lightbox-count]');
+let lightboxImages = [];
+let lightboxIndex = 0;
+
+const showLightbox = (index) => {
+  lightboxIndex = (index + lightboxImages.length) % lightboxImages.length;
+  const image = lightboxImages[lightboxIndex];
+  lightboxImg.src = image.currentSrc || image.src;
+  lightboxImg.alt = image.alt;
+  lightboxCount.textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+};
+lightbox.querySelector('[data-lightbox-prev]').addEventListener('click', () => showLightbox(lightboxIndex - 1));
+lightbox.querySelector('[data-lightbox-next]').addEventListener('click', () => showLightbox(lightboxIndex + 1));
+lightbox.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') showLightbox(lightboxIndex - 1);
+  if (event.key === 'ArrowRight') showLightbox(lightboxIndex + 1);
+});
+
+document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+  const track = gallery.querySelector('[data-gallery-track]');
+  const images = [...track.querySelectorAll('img')];
+  const count = gallery.querySelector('[data-gallery-count]');
+  const currentIndex = () => Math.round(track.scrollLeft / track.clientWidth);
+  const goTo = (index) => track.scrollTo({ left: ((index + images.length) % images.length) * track.clientWidth, behavior: 'smooth' });
+
+  track.addEventListener('scroll', () => { count.textContent = `${currentIndex() + 1} / ${images.length}`; }, { passive: true });
+  gallery.querySelector('[data-gallery-prev]').addEventListener('click', () => goTo(currentIndex() - 1));
+  gallery.querySelector('[data-gallery-next]').addEventListener('click', () => goTo(currentIndex() + 1));
+  images.forEach((image, index) => image.addEventListener('click', () => {
+    lightboxImages = images;
+    showLightbox(index);
+    openDialog(lightbox);
+  }));
+});
+
+document.querySelectorAll('[data-photo-grid]').forEach((grid) => {
+  const figures = [...grid.querySelectorAll('figure')];
+  const buttons = grid.closest('section').querySelectorAll('[data-photo-filter]');
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    buttons.forEach((item) => item.classList.toggle('active', item === button));
+    const type = button.dataset.photoFilter;
+    figures.forEach((figure) => { figure.hidden = type !== 'all' && !figure.dataset.type.split(' ').includes(type); });
+  }));
+  figures.forEach((figure) => figure.querySelector('img').addEventListener('click', () => {
+    const image = figure.querySelector('img');
+    lightboxImages = figures.filter((item) => !item.hidden).map((item) => item.querySelector('img'));
+    showLightbox(lightboxImages.indexOf(image));
+    openDialog(lightbox);
+  }));
+});
