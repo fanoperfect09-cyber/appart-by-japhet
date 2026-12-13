@@ -170,6 +170,7 @@ document.querySelectorAll('[data-open-booking]').forEach((button) => button.addE
 document.querySelector('[data-chat-form]').addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
+  if (data.get('website')) return;
   saveLead({ source: 'chat', name: data.get('name'), message: data.get('message') });
   openWhatsapp(`Bonjour Appart by Japhet, je m'appelle ${data.get('name')}.\n\n${data.get('message')}`);
 });
@@ -177,6 +178,7 @@ document.querySelector('[data-chat-form]').addEventListener('submit', (event) =>
 document.querySelector('[data-booking-form]').addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
+  if (data.get('website')) return;
   saveLead({ source: 'reservation', name: data.get('name'), phone: data.get('phone'), service: data.get('type'), duration: data.get('duration') });
   openWhatsapp(`Bonjour Appart by Japhet, je souhaite demander une disponibilité.\n\nService : ${data.get('type')}\nDurée : ${data.get('duration')}\nNom : ${data.get('name')}\nTéléphone : ${data.get('phone')}`);
 });
@@ -184,6 +186,7 @@ document.querySelector('[data-booking-form]').addEventListener('submit', (event)
 document.querySelector('[data-contact-form]').addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
+  if (data.get('website')) return;
   saveLead({ source: 'contact', name: data.get('name'), phone: data.get('phone'), service: data.get('need'), message: data.get('message') });
   openWhatsapp(`Bonjour Appart by Japhet, je souhaite obtenir des informations.\n\nNom : ${data.get('name')}\nTéléphone : ${data.get('phone')}\nBesoin : ${data.get('need')}\nMessage : ${data.get('message')}`);
 });
