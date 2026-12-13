@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#12312a" />
+    <title>Espace admin | Appart by Japhet</title>
+    <style>
+      :root { --green:#12312a; --gold:#c9a24b; --bg:#f5f3ee; --card:#fff; --ink:#1c2420; --muted:#6b756f; --line:#e3e0d8; --red:#b3402f; }
+      * { box-sizing: border-box; }
+      body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+      h1, h2, h3 { margin:0; }
+      h3 { font-size:1rem; margin:22px 0 10px; }
+      button, input, select, textarea { font:inherit; }
+      .muted { color:var(--muted); }
+      .err { color:var(--red); }
+      .box { max-width:380px; margin:12vh auto 0; background:var(--card); padding:28px 24px; border-radius:16px; box-shadow:0 8px 30px rgba(18,49,42,.1); }
+      .box h1 { font-size:1.35rem; color:var(--green); margin-bottom:6px; }
+      label { display:block; font-size:.85rem; color:var(--muted); margin-top:14px; }
+      input, select, textarea { width:100%; margin-top:6px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+      .btn { border:0; background:var(--green); color:#fff; padding:11px 16px; border-radius:10px; cursor:pointer; font-weight:600; }
+      .btn.gold { background:var(--gold); color:#1c2420; }
+      .btn.ghost { background:transparent; color:var(--green); border:1px solid var(--line); }
+      .btn.danger { background:transparent; color:var(--red); border:1px solid var(--line); }
+      .btn.full { width:100%; margin-top:18px; }
+      .top { background:var(--green); color:#fff; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+      .top strong { font-size:1.05rem; }
+      .top .btn { background:rgba(255,255,255,.14); padding:8px 12px; font-weight:500; }
+      nav { display:flex; gap:6px; padding:10px 12px; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; position:sticky; top:0; z-index:2; }
+      nav button { border:0; background:transparent; padding:9px 14px; border-radius:999px; cursor:pointer; white-space:nowrap; color:var(--muted); font-weight:600; }
+      nav button.on { background:var(--green); color:#fff; }
+      main { max-width:980px; margin:0 auto; padding:16px 14px 60px; }
+      .cards { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+      @media (min-width:700px) { .cards { grid-template-columns:repeat(4, 1fr); } }
+      .card { background:var(--card); border-radius:14px; padding:14px; border:1px solid var(--line); }
+      .card b { display:block; font-size:1.7rem; color:var(--green); }
+      .card span { color:var(--muted); font-size:.82rem; }
+      .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+      .chip { border:1px solid var(--line); background:#fff; padding:7px 13px; border-radius:999px; cursor:pointer; }
+      .chip.on { background:var(--gold); border-color:var(--gold); font-weight:600; }
+      .bars { display:flex; align-items:flex-end; gap:6px; height:150px; overflow-x:auto; padding-bottom:4px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; }
+      .bar { flex:0 0 28px; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px; font-size:.65rem; color:var(--muted); }
+      .bar i { display:block; width:100%; background:var(--green); border-radius:5px 5px 0 0; min-height:2px; }
+      .rank { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+      .rank div { display:flex; justify-content:space-between; padding:11px 14px; border-bottom:1px solid var(--line); }
+      .rank div:last-child { border-bottom:0; }
+      .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+      .toolbar input, .toolbar select { margin:0; flex:1 1 150px; width:auto; }
+      .lead { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+      .lead.new { border-left:4px solid var(--gold); }
+      .lead header { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+      .lead h4 { margin:0; font-size:1.02rem; }
+      .lead small { color:var(--muted); }
+      .lead p { margin:10px 0 0; white-space:pre-wrap; word-break:break-word; }
+      .tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+      .tag { background:var(--bg); padding:3px 9px; border-radius:999px; font-size:.78rem; }
+      .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+      .actions select { width:auto; margin:0; padding:8px 10px; }
+      .actions a, .actions .btn { padding:8px 12px; font-size:.88rem; text-decoration:none; border-radius:10px; }
+      .actions a.call { background:var(--green); color:#fff; }
+      .actions a.wa { background:#25d366; color:#06361b; font-weight:600; }
+      .offer { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+      .offer h4 { margin:0 0 4px; }
+      .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+      .row > * { flex:1 1 150px; }
+      .check { display:flex; gap:8px; align-items:center; margin:0; color:var(--ink); }
+      .check input { width:auto; margin:0; }
+      .note { font-size:.85rem; color:var(--muted); margin-top:10px; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>
