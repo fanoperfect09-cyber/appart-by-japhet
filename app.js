@@ -109,16 +109,31 @@ document.querySelector('[data-year]').textContent = new Date().getFullYear();
 // Accès discret à l'espace admin : aucun lien visible sur le site.
 // L'administrateur touche 5 fois le logo (en haut ou en bas) en moins de 3 secondes.
 // Les visiteurs ne voient rien de spécial ; sans identifiants, la page admin reste fermée.
+// Le logo reste totalement « inerte » pour les visiteurs : pas de clignotement au toucher,
+// pas de changement au survol, pas de défilement vers le haut, pas de menu d'image.
+const quietLogoStyle = document.createElement('style');
+quietLogoStyle.textContent = `
+  .brand, .brand-logo { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+  .brand-logo { cursor: default; user-select: none; -webkit-user-drag: none; outline: none;
+    transition: none !important; transform: none !important; filter: none !important; opacity: 1 !important; }
+`;
+document.head.appendChild(quietLogoStyle);
+
 let adminTaps = [];
-document.querySelectorAll('.brand-logo').forEach((logo) => logo.addEventListener('click', (event) => {
-  const now = Date.now();
-  adminTaps = [...adminTaps.filter((time) => now - time < 3000), now];
-  if (adminTaps.length >= 5) {
+document.querySelectorAll('.brand-logo').forEach((logo) => {
+  logo.setAttribute('draggable', 'false');
+  logo.addEventListener('contextmenu', (event) => event.preventDefault());
+  logo.addEventListener('click', (event) => {
     event.preventDefault();
-    adminTaps = [];
-    location.href = 'admin.html';
-  }
-}));
+    event.stopPropagation();
+    const now = Date.now();
+    adminTaps = [...adminTaps.filter((time) => now - time < 3000), now];
+    if (adminTaps.length >= 5) {
+      adminTaps = [];
+      location.href = 'admin.html';
+    }
+  });
+});
 
 const header = document.querySelector('[data-header]');
 window.addEventListener('scroll', () => header.classList.toggle('stuck', window.scrollY > 42), { passive: true });
