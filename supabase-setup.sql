@@ -45,6 +45,12 @@ insert into public.listings (title, category) values
   ('Appartement Signature', 'appartement'),
   ('Appartement Confort', 'appartement'),
   ('Villa Piscine', 'appartement'),
+  ('Villa Apédokoè', 'appartement'),
+  ('Villa Agbodrafo', 'appartement'),
+  ('Villa Klikamé', 'appartement'),
+  ('Villa Yokoè', 'appartement'),
+  ('Villa Zanguéra', 'appartement'),
+  ('Villa Atilamonou', 'appartement'),
   ('Mobilité sans contraintes', 'voiture'),
   ('Un terrain pour bâtir demain', 'terrain')
 on conflict (title) do nothing;
