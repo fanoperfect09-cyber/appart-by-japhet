@@ -23,6 +23,14 @@ let tab = 'stats';
 let days = 30;
 let leads = [];
 let listings = [];
+let settings = {};
+const BUCKET = 'site-videos';
+const MAX_MB = 50;
+const VIDEOS = {
+  video_accueil: 'Bouton « Voir l’appartement », en haut de l’accueil',
+  video_appartement: '« L’appartement, pièce par pièce »',
+  video_voiture: '« Votre liberté de mouvement » (voiture)',
+};
 
 // ---------- Démarrage et connexion ----------
 
@@ -72,6 +80,7 @@ async function enter() {
       <button data-tab="stats" type="button">Aperçu</button>
       <button data-tab="leads" type="button">Messages <span id="new-count"></span></button>
       <button data-tab="offers" type="button">Offres</button>
+      <button data-tab="media" type="button">Vidéos et TikTok</button>
     </nav>
     <main id="view"></main>`;
   await openTab('stats');
@@ -83,6 +92,7 @@ async function openTab(name) {
   if (name === 'stats') await loadStats();
   if (name === 'leads') await loadLeads();
   if (name === 'offers') await loadOffers();
+  if (name === 'media') await loadMedia();
 }
 
 // ---------- Aperçu : statistiques ----------
@@ -232,6 +242,100 @@ async function loadOffers() {
   });
 }
 
+// ---------- Vidéos de l'accueil et lien TikTok ----------
+
+const videoUrl = (file) => supabase.storage.from(BUCKET).getPublicUrl(file).data.publicUrl;
+const saveSetting = (key, value) => supabase.from('site_settings').upsert({ key, value, updated_at: new Date().toISOString() });
+
+async function loadMedia() {
+  const view = $('#view');
+  view.innerHTML = '<p class="muted">Chargement…</p>';
+  const { data, error } = await supabase.from('site_settings').select('key,value');
+  if (error) {
+    view.innerHTML = `<p class="err">${esc(error.message)}</p>`;
+    return;
+  }
+  settings = Object.fromEntries(data.map((row) => [row.key, row.value]));
+  view.innerHTML = `
+    <h3>Compte TikTok</h3>
+    <form class="offer" id="tiktok-form">
+      <label>Lien ou nom du compte<input name="tiktok" value="${esc(settings.tiktok)}" placeholder="Ex. @appartbyjaphet" /></label>
+      <div class="actions"><button class="btn" type="submit">Enregistrer</button>${settings.tiktok ? `<a class="call" href="${esc(settings.tiktok)}" target="_blank" rel="noopener">Ouvrir TikTok</a>` : ''}<span class="muted" data-saved></span></div>
+      <p class="note">Le lien apparaît dans « Contact » et en bas du site. Laissez vide pour le cacher.</p>
+    </form>
+    <h3>Vidéos de l’accueil</h3>
+    ${Object.entries(VIDEOS).map(([key, label]) => `
+    <div class="offer" data-video-key="${key}">
+      <h4>${label}</h4>
+      <small class="muted">${settings[key] ? 'Hébergée dans la base' : 'Encore sur YouTube'}</small>
+      ${settings[key] ? `<video class="preview" src="${esc(videoUrl(settings[key]))}" controls playsinline preload="metadata"></video>` : ''}
+      <label>${settings[key] ? 'Remplacer la vidéo' : 'Choisir la vidéo'}<input type="file" accept="video/mp4,video/webm" data-video-file /></label>
+      <div class="actions"><button class="btn" data-action="send-video" type="button">Envoyer</button>${settings[key] ? '<button class="btn danger" data-action="remove-video" type="button">Revenir à YouTube</button>' : ''}<span class="muted" data-saved role="status"></span></div>
+    </div>`).join('')}
+    <p class="note">Format MP4 ou WebM, ${MAX_MB} Mo au maximum par vidéo.</p>`;
+  $('#tiktok-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const note = event.currentTarget.querySelector('[data-saved]');
+    const typed = String(new FormData(event.currentTarget).get('tiktok')).trim();
+    const name = typed.match(/^@?([\w.]{2,24})$/);
+    const link = name && !/tiktok\.com$/i.test(typed) ? `https://www.tiktok.com/@${name[1]}` : typed.replace(/^(?:https?:\/\/)?(?=([a-z]+\.)?tiktok\.com\/)/i, 'https://').replace(/\?.*$/, '');
+    if (link && !/^https:\/\/([a-z]+\.)?tiktok\.com\/[^\s"<>]+$/.test(link)) { note.textContent = 'Ce lien n’est pas un compte TikTok.'; return; }
+    const { error: saveError } = link ? await saveSetting('tiktok', link) : await supabase.from('site_settings').delete().eq('key', 'tiktok');
+    if (saveError) { note.textContent = saveError.message; return; }
+    await loadMedia();
+    $('#tiktok-form [data-saved]').textContent = 'Enregistré ✓';
+  });
+}
+
+// Vérifie que les navigateurs savent lire l'image de la vidéo avant l'envoi.
+const canPlay = (file) => new Promise((resolve) => {
+  const video = document.createElement('video');
+  const url = URL.createObjectURL(file);
+  const done = (ok) => { clearTimeout(timer); URL.revokeObjectURL(url); resolve(ok); };
+  const timer = setTimeout(() => done(false), 15000);
+  video.muted = true;
+  video.preload = 'auto';
+  video.onloadeddata = () => done(video.videoWidth > 0);
+  video.onerror = () => done(false);
+  video.src = url;
+});
+
+async function sendVideo(button) {
+  const box = button.closest('[data-video-key]');
+  const key = box.dataset.videoKey;
+  const note = box.querySelector('[data-saved]');
+  const file = box.querySelector('[data-video-file]').files[0];
+  if (!file) { note.textContent = 'Choisissez d’abord une vidéo.'; return; }
+  if (!['video/mp4', 'video/webm'].includes(file.type)) { note.textContent = 'Il faut une vidéo MP4 ou WebM.'; return; }
+  if (file.size > MAX_MB * 1024 * 1024) { note.textContent = `Vidéo trop lourde (${Math.ceil(file.size / 1048576)} Mo). Maximum : ${MAX_MB} Mo.`; return; }
+  button.disabled = true;
+  note.textContent = 'Vérification…';
+  if (!await canPlay(file)) { button.disabled = false; note.textContent = 'Cette vidéo ne se lit pas dans un navigateur. Convertissez-la en MP4 (H.264).'; return; }
+  note.textContent = 'Envoi en cours, gardez cette page ouverte…';
+  const old = settings[key];
+  const name = `${key}-${Date.now()}.${file.type === 'video/webm' ? 'webm' : 'mp4'}`;
+  const { error } = await supabase.storage.from(BUCKET).upload(name, file, { contentType: file.type, cacheControl: '31536000' });
+  const { error: saveError } = error ? { error } : await saveSetting(key, name);
+  if (saveError) {
+    if (!error) await supabase.storage.from(BUCKET).remove([name]);
+    button.disabled = false;
+    note.textContent = `Échec de l’envoi : ${saveError.message}`;
+    return;
+  }
+  if (old) await supabase.storage.from(BUCKET).remove([old]);
+  await loadMedia();
+  document.querySelector(`[data-video-key="${key}"] [data-saved]`).textContent = 'En ligne ✓';
+}
+
+async function removeVideo(button) {
+  if (!confirm('Supprimer cette vidéo de la base et réafficher celle de YouTube ?')) return;
+  const key = button.closest('[data-video-key]').dataset.videoKey;
+  const { error } = await supabase.from('site_settings').delete().eq('key', key);
+  if (error) { alert(error.message); return; }
+  await supabase.storage.from(BUCKET).remove([settings[key]]);
+  await loadMedia();
+}
+
 // ---------- Actions (clics et changements) ----------
 
 root.addEventListener('click', async (event) => {
@@ -242,6 +346,8 @@ root.addEventListener('click', async (event) => {
   const action = target.dataset.action;
   if (action === 'logout') { await supabase.auth.signOut(); return loginView(); }
   if (action === 'export') return exportCsv();
+  if (action === 'send-video') return sendVideo(target);
+  if (action === 'remove-video') return removeVideo(target);
   if (action === 'delete-lead') {
     if (!confirm('Supprimer ce message définitivement ?')) return;
     const id = target.closest('[data-id]').dataset.id;

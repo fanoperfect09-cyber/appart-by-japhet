@@ -422,12 +422,65 @@ if (map) {
 const videoDialog = document.querySelector('[data-video-dialog]');
 const videoFrame = videoDialog?.querySelector('iframe');
 document.querySelector('[data-open-video]')?.addEventListener('click', () => {
-  if (videoFrame) videoFrame.src = videoFrame.dataset.src;
+  const hosted = videoDialog.querySelector('video');
+  if (!hosted && videoFrame) videoFrame.src = videoFrame.dataset.src;
   openDialog(videoDialog);
+  hosted?.play().catch(() => {});
 });
 videoDialog?.addEventListener('close', () => {
+  videoDialog.querySelector('video')?.pause();
   if (videoFrame) videoFrame.src = '';
 });
+
+// ---------- Réglages de l'espace admin : vidéos hébergées et TikTok ----------
+// Tant qu'une vidéo n'est pas envoyée dans l'admin, la version YouTube reste affichée.
+const showHostedVideo = (frame, url) => {
+  const video = document.createElement('video');
+  video.className = 'hosted';
+  video.src = `${url}#t=0.1`;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.title = frame.title;
+  video.setAttribute('aria-label', frame.title);
+  const card = frame.closest('.video-card');
+  // Fichier absent ou illisible : on remet la vidéo YouTube.
+  video.addEventListener('error', () => { card?.classList.remove('playing'); video.replaceWith(frame); }, { once: true });
+  if (card) {
+    video.tabIndex = 0;
+    const start = () => { if (!video.controls) video.play().catch(() => {}); };
+    video.addEventListener('click', start);
+    video.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); start(); } });
+    video.addEventListener('play', () => { video.controls = true; card.classList.add('playing'); });
+    video.addEventListener('ended', () => { video.controls = false; card.classList.remove('playing'); });
+  } else {
+    video.controls = true;
+    video.preload = 'none';
+  }
+  frame.replaceWith(video);
+};
+
+const loadSettings = async () => {
+  try {
+    const [config, response] = await Promise.all([supabaseConfig, supabaseSend('site_settings?select=key,value')]);
+    if (!response?.ok) return;
+    const settings = Object.fromEntries((await response.json()).map((row) => [row.key, row.value]));
+    document.querySelectorAll('[data-hosted-video]').forEach((frame) => {
+      const file = settings[frame.dataset.hostedVideo];
+      if (file) showHostedVideo(frame, `${config.url}/storage/v1/object/public/site-videos/${encodeURIComponent(file)}`);
+    });
+    if (/^https:\/\/([a-z]+\.)?tiktok\.com\//.test(settings.tiktok || '')) {
+      document.querySelectorAll('[data-tiktok]').forEach((link) => {
+        link.href = settings.tiktok;
+        link.hidden = false;
+        const name = link.querySelector('[data-tiktok-name]');
+        if (name) name.textContent = settings.tiktok.match(/@[\w.]+/)?.[0] || 'TikTok';
+      });
+    }
+  } catch {
+    // Le site garde les vidéos YouTube.
+  }
+};
+loadSettings();
 
 // Vidéos des logements : le fichier n'est chargé qu'au clic.
 const listingVideoDialog = document.querySelector('[data-listing-video]');

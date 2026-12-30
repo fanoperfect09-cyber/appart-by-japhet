@@ -158,3 +158,9 @@
 
 /* Menu : place pour le lien de langue */
 @media(min-width:801px) and (max-width:1180px){.main-nav{gap:17px}}
+/* Vidéos hébergées dans la base et lien TikTok */
+[data-tiktok][hidden]{display:none}
+.video-card video.hosted{z-index:0;background:#0d2822;cursor:pointer}
+.video-card .video-overlay,.video-card .video-content{transition:opacity .2s}
+.video-card.playing .video-overlay,.video-card.playing .video-content{opacity:0}
+.short-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
