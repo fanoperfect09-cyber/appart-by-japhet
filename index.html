@@ -9,17 +9,28 @@
     <meta property="og:title" content="Appart by Japhet | Immobilier & mobilité à Lomé" />
     <meta property="og:description" content="Appartements, villas, terrains, location de voitures et formations à Lomé. Demandez une disponibilité en quelques secondes." />
     <meta property="og:locale" content="fr_FR" />
-    <link rel="icon" href="icon-192.png" />
-    <link rel="apple-touch-icon" href="icon-192.png" />
+    <meta property="og:url" content="https://appart-by-japhet.vercel.app/" />
+    <meta property="og:image" content="https://appart-by-japhet.vercel.app/partage.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://appart-by-japhet.vercel.app/" />
+    <link rel="alternate" hreflang="fr" href="https://appart-by-japhet.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://appart-by-japhet.vercel.app/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://appart-by-japhet.vercel.app/" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     <title>Appart by Japhet | Immobilier & mobilité à Lomé</title>
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="preconnect" href="https://assets.mixkit.co" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "Appart by Japhet",
+        "url": "https://appart-by-japhet.vercel.app/",
+        "image": "https://appart-by-japhet.vercel.app/partage.jpg",
         "description": "Location d'appartements et de villas, vente de terrains, location de voitures et formations à Lomé.",
         "telephone": "+22872184139",
         "email": "appartbyjaphet@gmail.com",
@@ -52,7 +63,7 @@
 
     <header class="site-header" data-header>
       <a class="brand" href="#accueil" aria-label="Appart by Japhet, accueil">
-        <img class="brand-logo" src="appart-by-japhet-logo.jpg" alt="" />
+        <img class="brand-logo" src="/appart-by-japhet-logo.jpg" alt="" />
         <span><strong>Appart</strong> by Japhet<small>IMMOBILIER · MOBILITÉ</small></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" data-menu-toggle>
@@ -65,6 +76,7 @@
         <a href="/formation">Formations</a>
         <a href="#faq">Questions</a>
         <a href="#contact">Contact</a>
+        <a href="/en/" hreflang="en" lang="en" data-lang-link>English</a>
         <a class="nav-cta" href="https://wa.me/22872184139?text=Bonjour%20Appart%20by%20Japhet%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" rel="noopener">Parler à un conseiller <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -147,8 +159,17 @@
             <button class="filter" type="button" data-filter="terrain">Terrains</button>
           </div>
         </div>
+        <form class="search-bar" data-search aria-label="Rechercher un logement">
+          <label>Quartier<select name="quartier"><option value="">Tous les quartiers</option><option value="Adidoadin">Adidoadin</option><option value="Adidogomé">Adidogomé</option><option value="Agbémadon">Agbémadon</option><option value="Agbodrafo">Agbodrafo</option><option value="Agoè">Agoè</option><option value="Apédokoè">Apédokoè</option><option value="Atikoumé">Atikoumé</option><option value="Avédji">Avédji</option><option value="Djidjolé">Djidjolé</option><option value="Entreprise de l’Union">Entreprise de l’Union</option><option value="Klikamé">Klikamé</option><option value="Togo 2000">Togo 2000</option><option value="Tokoin Wuiti">Tokoin Wuiti</option><option value="Totsi">Totsi</option><option value="Zanguéra">Zanguéra</option></select></label>
+          <label>Chambres<select name="chambres"><option value="">Peu importe</option><option value="0">Studio</option><option value="1">1 chambre</option><option value="2">2 chambres</option><option value="3">3 chambres</option><option value="4">4 chambres et plus</option></select></label>
+          <label>Budget par nuit<select name="budget"><option value="">Peu importe</option><option value="50000">Jusqu’à 50.000 FCFA</option><option value="80000">Jusqu’à 80.000 FCFA</option><option value="100000">Jusqu’à 100.000 FCFA</option><option value="150000">Jusqu’à 150.000 FCFA</option><option value="200000">Jusqu’à 200.000 FCFA</option></select></label>
+          <label>Voir les prix en<select name="devise" data-currency><option value="">FCFA</option><option value="EUR">FCFA + euros</option><option value="USD">FCFA + dollars</option></select></label>
+          <label class="search-check"><input type="checkbox" name="piscine" /> Avec piscine</label>
+          <button class="filter" type="reset">Effacer</button>
+        </form>
+        <p class="search-result" data-search-result role="status"></p>
         <div class="listing-grid" data-listings>
-          <article class="listing listing-large" data-category="appartement" data-gallery>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="appartement-signature" data-type-logement="appartement" data-quartier="Tokoin Wuiti" data-repere="" data-chambres="3">
             <div class="gallery-track" data-gallery-track>
               <img src="/appart-1.jpg" alt="Salon avec canapés gris et coussins orange" loading="eager" />
               <img src="/appart-2.jpg" alt="Salon avec grand écran de télévision et étagères en bois" loading="lazy" />
@@ -159,14 +180,14 @@
             </div>
             <div class="listing-shade"></div>
             <div class="listing-tag">Location appartement</div>
-            <a class="see-more" href="#appartements">Voir plus de photos ↓</a>
+            <a class="see-more" href="/logement/appartement-signature">Voir la fiche →</a>
             <span class="gallery-count" data-gallery-count>1 / 6</span>
             <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
             <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
             <div class="listing-info"><p>TOKOIN WUITI</p><h3>Appartement Signature</h3><span>3 chambres · Salon</span></div>
             <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Appartement Signature">↗</button>
           </article>
-          <article class="listing listing-large" data-category="appartement" data-gallery>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="appartement-confort" data-type-logement="appartement" data-quartier="Agbémadon" data-repere="Carrefour Agbémadon" data-chambres="2">
             <div class="gallery-track" data-gallery-track>
               <img src="/appart2-1.jpg" alt="Salon avec grand canapé d’angle gris et cuisine ouverte" loading="lazy" />
               <img src="/appart2-2.jpg" alt="Salon avec télévision murale et tapis bleu" loading="lazy" />
@@ -176,14 +197,14 @@
             </div>
             <div class="listing-shade"></div>
             <div class="listing-tag">Location appartement</div>
-            <a class="see-more" href="#appartements">Voir plus de photos ↓</a>
+            <a class="see-more" href="/logement/appartement-confort">Voir la fiche →</a>
             <span class="gallery-count" data-gallery-count>1 / 5</span>
             <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
             <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
             <div class="listing-info"><p>CARREFOUR AGBÉMADON</p><h3>Appartement Confort</h3><span>2 chambres · Salon</span></div>
             <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Appartement Confort">↗</button>
           </article>
-          <article class="listing listing-large" data-category="appartement" data-gallery>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-piscine" data-type-logement="villa" data-quartier="" data-repere="" data-chambres="4" data-piscine>
             <div class="gallery-track" data-gallery-track>
               <img src="/villa-1.jpg" alt="Piscine bleue entourée de pelouse" loading="lazy" />
               <img src="/villa-2.jpg" alt="Jardin avec pergola en bois et mur décoratif" loading="lazy" />
@@ -195,14 +216,14 @@
             </div>
             <div class="listing-shade"></div>
             <div class="listing-tag">Villa haut standing</div>
-            <a class="see-more" href="#appartements">Voir plus de photos ↓</a>
+            <a class="see-more" href="/logement/villa-piscine">Voir la fiche →</a>
             <span class="gallery-count" data-gallery-count>1 / 7</span>
             <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
             <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
             <div class="listing-info"><p>HAUT STANDING · PISCINE</p><h3>Villa Piscine</h3><span>4 chambres · Salon · Piscine</span></div>
             <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Piscine">↗</button>
           </article>
-          <article class="listing listing-large" data-category="appartement" data-gallery>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-apedokoe" data-type-logement="villa" data-quartier="Apédokoè" data-repere="Près de l’école IPG" data-chambres="3">
             <div class="gallery-track" data-gallery-track>
               <img src="/v-apedokoe-01.jpg" alt="Salon avec canapé d’angle vert et plafond lumineux" loading="lazy" />
               <img src="/v-apedokoe-02.jpg" alt="Cuisine avec plan de travail en granit noir et réfrigérateur" loading="lazy" />
@@ -216,14 +237,14 @@
             </div>
             <div class="listing-shade"></div>
             <div class="listing-tag">Location villa</div>
-            <a class="see-more" href="#appartements">Voir plus de photos ↓</a>
+            <a class="see-more" href="/logement/villa-apedokoe">Voir la fiche →</a>
             <span class="gallery-count" data-gallery-count>1 / 9</span>
             <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
             <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
             <div class="listing-info"><p>APÉDOKOÈ · PRÈS DE L’ÉCOLE IPG</p><h3>Villa Apédokoè</h3><span>3 chambres · Salon · Cour unique</span></div>
             <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Apédokoè">↗</button>
           </article>
-          <article class="listing listing-large" data-category="appartement" data-gallery>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-agbodrafo" data-type-logement="villa" data-quartier="Agbodrafo" data-repere="" data-chambres="2" data-piscine>
             <div class="gallery-track" data-gallery-track>
               <img src="/v-agbodrafo-01.jpg" alt="Vue aérienne de la piscine et du parking" loading="lazy" />
               <img src="/v-agbodrafo-02.jpg" alt="Chambre avec mur en bois et grands rideaux" loading="lazy" />
@@ -238,14 +259,14 @@
             </div>
             <div class="listing-shade"></div>
             <div class="listing-tag">Villa haut standing</div>
-            <a class="see-more" href="#appartements">Voir plus de photos ↓</a>
+            <a class="see-more" href="/logement/villa-agbodrafo">Voir la fiche →</a>
             <span class="gallery-count" data-gallery-count>1 / 10</span>
             <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
             <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
             <div class="listing-info"><p>AGBODRAFO · HAUT STANDING</p><h3>Villa Agbodrafo</h3><span>2 chambres · Salon · Piscine</span></div>
             <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Agbodrafo">↗</button>
           </article>
-          <article class="listing listing-large" data-category="appartement" data-gallery>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-klikame" data-type-logement="villa" data-quartier="Klikamé" data-repere="" data-chambres="3">
             <div class="gallery-track" data-gallery-track>
               <img src="/v-klikame-01.jpg" alt="Salon avec canapé crème et mur TV doré" loading="lazy" />
               <img src="/v-klikame-02.jpg" alt="Chambre avec lit et climatiseur" loading="lazy" />
@@ -260,14 +281,14 @@
             </div>
             <div class="listing-shade"></div>
             <div class="listing-tag">Location villa</div>
-            <a class="see-more" href="#appartements">Voir plus de photos ↓</a>
+            <a class="see-more" href="/logement/villa-klikame">Voir la fiche →</a>
             <span class="gallery-count" data-gallery-count>1 / 10</span>
             <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
             <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
             <div class="listing-info"><p>KLIKAMÉ</p><h3>Villa Klikamé</h3><span>3 chambres · Salon · Cour unique</span></div>
             <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Klikamé">↗</button>
           </article>
-          <article class="listing listing-large" data-category="appartement" data-gallery>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-yokoe" data-type-logement="villa" data-quartier="Adidogomé" data-repere="Yokoè, près du commissariat anti-gang" data-chambres="4">
             <div class="gallery-track" data-gallery-track>
               <img src="/v-yokoe-01.jpg" alt="Salon avec mur TV doré et salle à manger" loading="lazy" />
               <img src="/v-yokoe-02.jpg" alt="Salle à manger et coin salon" loading="lazy" />
@@ -286,14 +307,14 @@
             </div>
             <div class="listing-shade"></div>
             <div class="listing-tag">Location villa</div>
-            <a class="see-more" href="#appartements">Voir plus de photos ↓</a>
+            <a class="see-more" href="/logement/villa-yokoe">Voir la fiche →</a>
             <span class="gallery-count" data-gallery-count>1 / 14</span>
             <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
             <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
             <div class="listing-info"><p>ADIDOGOMÉ YOKOÈ · PRÈS DU COMMISSARIAT ANTI-GANG</p><h3>Villa Yokoè</h3><span>4 chambres · Salon</span></div>
             <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Yokoè">↗</button>
           </article>
-          <article class="listing listing-large" data-category="appartement" data-gallery>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-zanguera" data-type-logement="villa" data-quartier="Zanguéra" data-repere="Atigangomé Zanguéra" data-chambres="3">
             <div class="gallery-track" data-gallery-track>
               <img src="/v-zanguera-01.jpg" alt="Salon avec canapés vert et orange" loading="lazy" />
               <img src="/v-zanguera-02.jpg" alt="Cuisine équipée avec plan de travail blanc" loading="lazy" />
@@ -306,14 +327,14 @@
             </div>
             <div class="listing-shade"></div>
             <div class="listing-tag">Location villa</div>
-            <a class="see-more" href="#appartements">Voir plus de photos ↓</a>
+            <a class="see-more" href="/logement/villa-zanguera">Voir la fiche →</a>
             <span class="gallery-count" data-gallery-count>1 / 8</span>
             <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
             <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
             <div class="listing-info"><p>ATIGANGOMÉ ZANGUÉRA</p><h3>Villa Zanguéra</h3><span>3 chambres · Salon</span></div>
             <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Zanguéra">↗</button>
           </article>
-          <article class="listing listing-large" data-category="appartement" data-gallery>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-atilamonou" data-type-logement="villa" data-quartier="Adidogomé" data-repere="Atilamonou" data-chambres="6" data-piscine>
             <div class="gallery-track" data-gallery-track>
               <img src="/v-atilamonou-01.jpg" alt="Villa avec piscine, pelouse et balcon" loading="lazy" />
               <img src="/v-atilamonou-02.jpg" alt="Grande piscine et jardin" loading="lazy" />
@@ -336,12 +357,381 @@
             </div>
             <div class="listing-shade"></div>
             <div class="listing-tag">Villa haut standing</div>
-            <a class="see-more" href="#appartements">Voir plus de photos ↓</a>
+            <a class="see-more" href="/logement/villa-atilamonou">Voir la fiche →</a>
             <span class="gallery-count" data-gallery-count>1 / 18</span>
             <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
             <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
             <div class="listing-info"><p>ADIDOGOMÉ ATILAMONOU · HAUT STANDING</p><h3>Villa Atilamonou</h3><span>6 chambres · Salon · Piscine · Salle de gym</span></div>
             <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Atilamonou">↗</button>
+          </article>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-avedji" data-type-logement="villa" data-quartier="Avédji" data-repere="" data-chambres="5" data-piscine>
+            <div class="gallery-track" data-gallery-track>
+              <img src="/v-avedji-01.jpg" alt="Façade de la villa avec piscine et allée" loading="lazy" />
+              <img src="/v-avedji-02.jpg" alt="Piscine et jardin éclairés la nuit" loading="lazy" />
+              <img src="/v-avedji-03.jpg" alt="Terrasse couverte avec table en bois" loading="lazy" />
+              <img src="/v-avedji-04.jpg" alt="Salon avec canapés gris et table basse blanche" loading="lazy" />
+              <img src="/v-avedji-05.jpg" alt="Salon avec télévision murale" loading="lazy" />
+              <img src="/v-avedji-06.jpg" alt="Salle à manger avec table en bois dressée" loading="lazy" />
+              <img src="/v-avedji-07.jpg" alt="Coin détente avec fauteuil en rotin" loading="lazy" />
+              <img src="/v-avedji-08.jpg" alt="Chambre avec rideaux bleus et tableau de ville" loading="lazy" />
+              <img src="/v-avedji-09.jpg" alt="Chambre avec couvre-lit bordeaux" loading="lazy" />
+              <img src="/v-avedji-10.jpg" alt="Chambre avec lit blanc arrondi" loading="lazy" />
+              <img src="/v-avedji-11.jpg" alt="Chambre avec lit en bois et rideaux verts" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Villa avec piscine</div>
+            <a class="see-more" href="/logement/villa-avedji">Voir la fiche →</a>
+            <span class="gallery-count" data-gallery-count>1 / 11</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>AVÉDJI · PISCINE · JACUZZI</p><h3>Villa Avédji</h3><span>5 chambres · Salon · Piscine · Jacuzzi</span></div>
+            <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Avédji">↗</button>
+          </article>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-agoe" data-type-logement="villa" data-quartier="Agoè" data-repere="Camp GP" data-chambres="4" data-piscine>
+            <div class="gallery-track" data-gallery-track>
+              <img src="/v-agoe-01.jpg" alt="Piscine et jardin avec palmiers" loading="lazy" />
+              <img src="/v-agoe-02.jpg" alt="Piscine vue d’en haut" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Villa avec piscine</div>
+            <a class="see-more" href="/logement/villa-agoe">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/v-agoe-video-1.mp4" data-video-title="Villa Agoè">▶ Vidéo 1</button><button type="button" data-video-src="/v-agoe-video-2.mp4" data-video-title="Villa Agoè">▶ Vidéo 2</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 2</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>AGOÈ CAMP GP · PISCINE</p><h3>Villa Agoè</h3><span>4 chambres · Salon · Piscine</span></div>
+            <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Agoè">↗</button>
+          </article>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-duplex-avedji" data-type-logement="villa" data-quartier="Avédji" data-repere="" data-chambres="" data-min-nuits="3">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/v-duplex-01.jpg" alt="Salle de jeux avec billard orange" loading="lazy" />
+              <img src="/v-duplex-02.jpg" alt="Escalier en bois et baby-foot" loading="lazy" />
+              <img src="/v-duplex-03.jpg" alt="Chambre avec grand lit et appliques" loading="lazy" />
+              <img src="/v-duplex-04.jpg" alt="Chambre avec grand lit et dressing vitré" loading="lazy" />
+              <img src="/v-duplex-05.jpg" alt="Salle de bain avec lavabo et toilettes" loading="lazy" />
+              <img src="/v-duplex-06.jpg" alt="Douche à effet pluie" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Villa haut standing</div>
+            <a class="see-more" href="/logement/villa-duplex-avedji">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/v-duplex-video-1.mp4" data-video-title="Villa Duplex Avédji">▶ Vidéo</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 6</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>AVÉDJI · HAUT STANDING</p><h3>Villa Duplex Avédji</h3><span>Duplex · Billard · Baby-foot · 3 nuits minimum</span></div>
+            <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Duplex Avédji">↗</button>
+          </article>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="villa-assiyeye" data-type-logement="villa" data-quartier="Adidogomé" data-repere="Assiyéyé" data-chambres="5">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/v-assiyeye-01.jpg" alt="Salon avec canapé d’angle orange" loading="lazy" />
+              <img src="/v-assiyeye-02.jpg" alt="Salle à manger avec table ronde" loading="lazy" />
+              <img src="/v-assiyeye-03.jpg" alt="Cuisine noire et jaune" loading="lazy" />
+              <img src="/v-assiyeye-04.jpg" alt="Chambre avec lit blanc et rideaux" loading="lazy" />
+              <img src="/v-assiyeye-05.jpg" alt="Lit avec tête de lit bleue et chevet" loading="lazy" />
+              <img src="/v-assiyeye-06.jpg" alt="Salle de bain avec douche" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Location villa</div>
+            <a class="see-more" href="/logement/villa-assiyeye">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/v-assiyeye-video-1.mp4" data-video-title="Villa Assiyéyé">▶ Vidéo</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 6</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>ADIDOGOMÉ ASSIYÉYÉ</p><h3>Villa Assiyéyé</h3><span>5 chambres · 2 salons</span></div>
+            <button class="round-action" type="button" aria-label="Demander cette villa" data-open-booking data-type="Villa Assiyéyé">↗</button>
+          </article>
+          <article class="listing listing-large long-title" data-category="appartement" data-gallery data-slug="appartement-togo-2000" data-type-logement="appartement" data-quartier="Togo 2000" data-repere="" data-chambres="3">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/a-togo2000-01.jpg" alt="Salon avec canapé bleu et mur TV en bois" loading="lazy" />
+              <img src="/a-togo2000-02.jpg" alt="Salon ouvert sur le couloir" loading="lazy" />
+              <img src="/a-togo2000-03.jpg" alt="Télévision et mur en lattes de bois" loading="lazy" />
+              <img src="/a-togo2000-04.jpg" alt="Salle à manger avec table en verre" loading="lazy" />
+              <img src="/a-togo2000-05.jpg" alt="Cuisine équipée avec gazinière" loading="lazy" />
+              <img src="/a-togo2000-06.jpg" alt="Cuisine avec réfrigérateur et gazinière" loading="lazy" />
+              <img src="/a-togo2000-07.jpg" alt="Chambre avec lit en bois et rideaux marron" loading="lazy" />
+              <img src="/a-togo2000-08.jpg" alt="Entrée ouverte sur la salle à manger" loading="lazy" />
+              <img src="/a-togo2000-09.jpg" alt="Chauffe-eau" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Location appartement</div>
+            <a class="see-more" href="/logement/appartement-togo-2000">Voir la fiche →</a>
+            <span class="gallery-count" data-gallery-count>1 / 9</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>TOGO 2000</p><h3>Appartement Togo 2000</h3><span>3 chambres · Salon · Cour unique</span></div>
+            <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Appartement Togo 2000">↗</button>
+          </article>
+          <article class="listing listing-large long-title" data-category="appartement" data-gallery data-slug="appartement-adidogome" data-type-logement="appartement" data-quartier="Adidogomé" data-repere="" data-chambres="2">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/a-adidogome-01.jpg" alt="Salon avec canapés framboise et plafond lumineux" loading="lazy" />
+              <img src="/a-adidogome-02.jpg" alt="Salon avec télévision murale" loading="lazy" />
+              <img src="/a-adidogome-03.jpg" alt="Table à manger et cuisine ouverte" loading="lazy" />
+              <img src="/a-adidogome-04.jpg" alt="Chambre avec lit vert émeraude" loading="lazy" />
+              <img src="/a-adidogome-05.jpg" alt="Chambre avec lit rouge et coiffeuse" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Location appartement</div>
+            <a class="see-more" href="/logement/appartement-adidogome">Voir la fiche →</a>
+            <span class="gallery-count" data-gallery-count>1 / 5</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>ADIDOGOMÉ</p><h3>Appartement Adidogomé</h3><span>2 chambres · Salon</span></div>
+            <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Appartement Adidogomé">↗</button>
+          </article>
+          <article class="listing listing-large long-title" data-category="appartement" data-gallery data-slug="appartement-entreprise-union" data-type-logement="appartement" data-quartier="Entreprise de l’Union" data-repere="" data-chambres="2">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/a-union3-01.jpg" alt="Grand salon avec canapés beiges et télévision" loading="lazy" />
+              <img src="/a-union3-02.jpg" alt="Entrée du salon avec miroir et commode" loading="lazy" />
+              <img src="/a-union3-03.jpg" alt="Salon et salle à manger" loading="lazy" />
+              <img src="/a-union3-04.jpg" alt="Chambre avec miroir lumineux et salle de bain" loading="lazy" />
+              <img src="/a-union3-05.jpg" alt="Lit avec chevet en bois et applique" loading="lazy" />
+              <img src="/a-union3-06.jpg" alt="Deuxième chambre avec lit blanc" loading="lazy" />
+              <img src="/a-union3-07.jpg" alt="Cuisine avec gazinière et réfrigérateur" loading="lazy" />
+              <img src="/a-union3-08.jpg" alt="Salle de douche" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Location appartement</div>
+            <a class="see-more" href="/logement/appartement-entreprise-union">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/a-union3-video-1.mp4" data-video-title="Appartement Entreprise Union">▶ Vidéo</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 8</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>ENTREPRISE DE L’UNION</p><h3>Appartement Entreprise Union</h3><span>2 chambres · Salon · Salle à manger · Cuisine</span></div>
+            <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Appartement Entreprise Union">↗</button>
+          </article>
+          <article class="listing listing-large long-title" data-category="appartement" data-gallery data-slug="chambre-salon-union" data-type-logement="chambre-salon" data-quartier="Entreprise de l’Union" data-repere="" data-chambres="1">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/a-union1-01.jpg" alt="Salon avec télévision et canapé marron" loading="lazy" />
+              <img src="/a-union1-02.jpg" alt="Chambre climatisée avec lit blanc" loading="lazy" />
+              <img src="/a-union1-03.jpg" alt="Cuisine avec gazinière" loading="lazy" />
+              <img src="/a-union1-04.jpg" alt="Salle de bain avec douche" loading="lazy" />
+              <img src="/a-union1-05.jpg" alt="Entrée du logement" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Chambre salon</div>
+            <a class="see-more" href="/logement/chambre-salon-union">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/a-union1-video-1.mp4" data-video-title="Chambre Salon Union">▶ Vidéo</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 5</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>ENTREPRISE DE L’UNION</p><h3>Chambre Salon Union</h3><span>1 chambre · Salon · Groupe électrogène</span></div>
+            <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Chambre Salon Union">↗</button>
+          </article>
+          <article class="listing listing-large long-title" data-category="appartement" data-gallery data-slug="chambre-salon-telessou" data-type-logement="chambre-salon" data-quartier="Agoè" data-repere="Télessou" data-chambres="1">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/a-telessou-01.jpg" alt="Salon avec lustre, télévision et canapé gris" loading="lazy" />
+              <img src="/a-telessou-02.jpg" alt="Chambre avec lit en bois et armoire miroir" loading="lazy" />
+              <img src="/a-telessou-03.jpg" alt="Chambre avec plafond lumineux vert et bleu" loading="lazy" />
+              <img src="/a-telessou-04.jpg" alt="Chambre climatisée avec coin bureau" loading="lazy" />
+              <img src="/a-telessou-05.jpg" alt="Salle à manger avec table noire" loading="lazy" />
+              <img src="/a-telessou-06.jpg" alt="Cuisine équipée en bois avec évier jaune" loading="lazy" />
+              <img src="/a-telessou-07.jpg" alt="Salle de douche blanche" loading="lazy" />
+              <img src="/a-telessou-08.jpg" alt="Terrasse couverte" loading="lazy" />
+              <img src="/a-telessou-09.jpg" alt="Machine à laver" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Chambre salon</div>
+            <a class="see-more" href="/logement/chambre-salon-telessou">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/a-telessou-video-1.mp4" data-video-title="Chambre Salon Télessou">▶ Vidéo</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 9</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>AGOÈ TÉLESSOU</p><h3>Chambre Salon Télessou</h3><span>Salon · Salle à manger · Cuisine équipée · Machine à laver · Terrasse</span></div>
+            <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Chambre Salon Télessou">↗</button>
+          </article>
+          <article class="listing listing-large long-title" data-category="appartement" data-gallery data-slug="chambre-salon-adidoadin" data-type-logement="chambre-salon" data-quartier="Adidoadin" data-repere="Derrière l’hôtel Concorde" data-chambres="1">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/a-adidoadin-01.jpg" alt="Salon avec canapés beiges et table ronde" loading="lazy" />
+              <img src="/a-adidoadin-02.jpg" alt="Canapé d’angle et rideaux dorés" loading="lazy" />
+              <img src="/a-adidoadin-03.jpg" alt="Coin repas avec chaises jaunes" loading="lazy" />
+              <img src="/a-adidoadin-04.jpg" alt="Cuisine équipée effet marbre" loading="lazy" />
+              <img src="/a-adidoadin-05.jpg" alt="Chambre avec fauteuils et télévision" loading="lazy" />
+              <img src="/a-adidoadin-06.jpg" alt="Douche à effet pluie" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Chambre salon</div>
+            <a class="see-more" href="/logement/chambre-salon-adidoadin">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/a-adidoadin-video-1.mp4" data-video-title="Chambre Salon Adidoadin">▶ Vidéo</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 6</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>ADIDOADIN · DERRIÈRE L’HÔTEL CONCORDE</p><h3>Chambre Salon Adidoadin</h3><span>1 chambre · Salon</span></div>
+            <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Chambre Salon Adidoadin">↗</button>
+          </article>
+          <article class="listing listing-large long-title" data-category="appartement" data-gallery data-slug="chambre-salon-ebomaf" data-type-logement="chambre-salon" data-quartier="Adidogomé" data-repere="Ebomaf" data-chambres="1">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/a-ebomaf-01.jpg" alt="Chambre avec lit et éclairage bleu" loading="lazy" />
+              <img src="/a-ebomaf-02.jpg" alt="Lit avec tête de lit en bois" loading="lazy" />
+              <img src="/a-ebomaf-03.jpg" alt="Table de chevet et éclairage bleu" loading="lazy" />
+              <img src="/a-ebomaf-04.jpg" alt="Coin repas avec chaises orange" loading="lazy" />
+              <img src="/a-ebomaf-05.jpg" alt="Fenêtre et télévision murale" loading="lazy" />
+              <img src="/a-ebomaf-06.jpg" alt="Entrée avec plante décorative" loading="lazy" />
+              <img src="/a-ebomaf-07.jpg" alt="Cuisine avec chauffe-eau" loading="lazy" />
+              <img src="/a-ebomaf-08.jpg" alt="Douche" loading="lazy" />
+              <img src="/a-ebomaf-09.jpg" alt="Toilettes" loading="lazy" />
+              <img src="/a-ebomaf-10.jpg" alt="Lavabo" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Chambre salon</div>
+            <a class="see-more" href="/logement/chambre-salon-ebomaf">Voir la fiche →</a>
+            <span class="gallery-count" data-gallery-count>1 / 10</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>ADIDOGOMÉ EBOMAF</p><h3>Chambre Salon Ebomaf</h3><span>1 chambre · Salon</span></div>
+            <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Chambre Salon Ebomaf">↗</button>
+          </article>
+          <article class="listing listing-large long-title" data-category="appartement" data-gallery data-slug="chambre-salon-vip" data-type-logement="chambre-salon" data-quartier="Atikoumé" data-repere="" data-chambres="1">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/a-vip-01.jpg" alt="Salle de cinéma avec grand écran et plafond étoilé" loading="lazy" />
+              <img src="/a-vip-02.jpg" alt="Chambre avec lit jaune et miroir au plafond" loading="lazy" />
+              <img src="/a-vip-03.jpg" alt="Mini jacuzzi sous lumière rouge" loading="lazy" />
+              <img src="/a-vip-04.jpg" alt="Salle de cinéma face à l’écran" loading="lazy" />
+              <img src="/a-vip-05.jpg" alt="Canapé et fauteuils de la salle de cinéma" loading="lazy" />
+              <img src="/a-vip-06.jpg" alt="Chambre lumineuse avec grand lit" loading="lazy" />
+              <img src="/a-vip-07.jpg" alt="Espace détente avec mini jacuzzi et table de massage" loading="lazy" />
+              <img src="/a-vip-08.jpg" alt="Table de massage" loading="lazy" />
+              <img src="/a-vip-09.jpg" alt="Plafond lumineux de l’espace détente" loading="lazy" />
+              <img src="/a-vip-10.jpg" alt="Entrée des pièces" loading="lazy" />
+              <img src="/a-vip-11.jpg" alt="Miroir lumineux de la salle de bain" loading="lazy" />
+              <img src="/a-vip-12.jpg" alt="Tableau et encas à disposition" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Chambre salon</div>
+            <a class="see-more" href="/logement/chambre-salon-vip">Voir la fiche →</a>
+            <span class="gallery-count" data-gallery-count>1 / 12</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>ATIKOUMÉ · VIP</p><h3>Chambre Salon VIP</h3><span>1 chambre · Salle de cinéma · Mini jacuzzi · Netflix · Wifi haut débit</span></div>
+            <button class="round-action" type="button" aria-label="Demander ce logement" data-open-booking data-type="Chambre Salon VIP">↗</button>
+          </article>
+          <article class="listing listing-large long-title" data-category="appartement" data-gallery data-slug="chambre-salon-djidjole" data-type-logement="chambre-salon" data-quartier="Djidjolé" data-repere="Non loin de l’école Kouvahé" data-chambres="1">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/a-djidjole-01.jpg" alt="Salon avec fauteuils bleus et canapés gris" loading="lazy" />
+              <img src="/a-djidjole-02.jpg" alt="Salon avec télévision murale" loading="lazy" />
+              <img src="/a-djidjole-03.jpg" alt="Canapés gris et climatiseur" loading="lazy" />
+              <img src="/a-djidjole-04.jpg" alt="Table à manger et étagères" loading="lazy" />
+              <img src="/a-djidjole-05.jpg" alt="Cuisine équipée" loading="lazy" />
+              <img src="/a-djidjole-06.jpg" alt="Salle de bain avec chauffe-eau" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Chambre salon</div>
+            <a class="see-more" href="/logement/chambre-salon-djidjole">Voir la fiche →</a>
+            <span class="gallery-count" data-gallery-count>1 / 6</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>DJIDJOLÉ · NON LOIN DE L’ÉCOLE KOUVAHÉ</p><h3>Chambre Salon Djidjolé</h3><span>1 chambre · Salon</span></div>
+            <button class="round-action" type="button" aria-label="Demander ce logement" data-open-booking data-type="Chambre Salon Djidjolé">↗</button>
+          </article>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="studio-leo-2000" data-type-logement="studio" data-quartier="Avédji" data-repere="Léo 2000" data-chambres="0">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/s-leo2000-01.jpg" alt="Coin salon avec télévision murale" loading="lazy" />
+              <img src="/s-leo2000-02.jpg" alt="Coin repas avec table ronde" loading="lazy" />
+              <img src="/s-leo2000-03.jpg" alt="Lit et table de chevet en bois" loading="lazy" />
+              <img src="/s-leo2000-04.jpg" alt="Cuisine avec évier et gazinière" loading="lazy" />
+              <img src="/s-leo2000-05.jpg" alt="Toilettes" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Studio</div>
+            <a class="see-more" href="/logement/studio-leo-2000">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/s-leo2000-video-1.mp4" data-video-title="Studio Léo 2000">▶ Vidéo</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 5</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>AVÉDJI LÉO 2000</p><h3>Studio Léo 2000</h3><span>Studio · Cuisine</span></div>
+            <button class="round-action" type="button" aria-label="Demander ce studio" data-open-booking data-type="Studio Léo 2000">↗</button>
+          </article>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="studio-limousine" data-type-logement="studio" data-quartier="Avédji" data-repere="Avédji Limousine" data-chambres="0">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/s-limousine-01.jpg" alt="Vue d’ensemble du studio" loading="lazy" />
+              <img src="/s-limousine-02.jpg" alt="Coin cuisine et lit" loading="lazy" />
+              <img src="/s-limousine-03.jpg" alt="Lit avec tableaux et climatiseur" loading="lazy" />
+              <img src="/s-limousine-04.jpg" alt="Télévision murale" loading="lazy" />
+              <img src="/s-limousine-05.jpg" alt="Studio avec ambiance du soir" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Studio</div>
+            <a class="see-more" href="/logement/studio-limousine">Voir la fiche →</a>
+            <span class="gallery-count" data-gallery-count>1 / 5</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>AVÉDJI LIMOUSINE</p><h3>Studio Limousine</h3><span>Studio · Cuisine</span></div>
+            <button class="round-action" type="button" aria-label="Demander ce studio" data-open-booking data-type="Studio Limousine">↗</button>
+          </article>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="studio-totsi" data-type-logement="studio" data-quartier="Totsi" data-repere="Près de l’hôtel Jess" data-chambres="0">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/s-totsi-01.jpg" alt="Studio avec lit, canapé et plafond lumineux" loading="lazy" />
+              <img src="/s-totsi-02.jpg" alt="Télévision murale et lit" loading="lazy" />
+              <img src="/s-totsi-03.jpg" alt="Coin salon avec canapé gris" loading="lazy" />
+              <img src="/s-totsi-04.jpg" alt="Cuisine équipée noire et bois" loading="lazy" />
+              <img src="/s-totsi-05.jpg" alt="Salle de bain avec douche" loading="lazy" />
+              <img src="/s-totsi-06.jpg" alt="Entrée du studio" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Studio</div>
+            <a class="see-more" href="/logement/studio-totsi">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/s-totsi-video-1.mp4" data-video-title="Studio Totsi">▶ Vidéo</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 6</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>TOTSI · PRÈS DE L’HÔTEL JESS</p><h3>Studio Totsi</h3><span>Studio · Coin salon · Cuisine</span></div>
+            <button class="round-action" type="button" aria-label="Demander ce studio" data-open-booking data-type="Studio Totsi">↗</button>
+          </article>
+          <article class="listing listing-large" data-category="appartement" data-gallery data-slug="studio-adidogome" data-type-logement="studio" data-quartier="Adidogomé" data-repere="" data-chambres="0">
+            <div class="gallery-track" data-gallery-track>
+              <img src="/s-adidogome-01.jpg" alt="Studio avec lit bleu et plafond lumineux" loading="lazy" />
+              <img src="/s-adidogome-02.jpg" alt="Coin salon avec canapé jaune et télévision" loading="lazy" />
+              <img src="/s-adidogome-03.jpg" alt="Lit avec tête de lit bleue et suspensions" loading="lazy" />
+              <img src="/s-adidogome-04.jpg" alt="Bar avec tabourets bleus ouvert sur le studio" loading="lazy" />
+              <img src="/s-adidogome-05.jpg" alt="Coin cuisine avec bar" loading="lazy" />
+              <img src="/s-adidogome-06.jpg" alt="Cuisine équipée avec grand miroir" loading="lazy" />
+              <img src="/s-adidogome-07.jpg" alt="Armoire et tableau zèbre" loading="lazy" />
+              <img src="/s-adidogome-08.jpg" alt="Salle de bain avec lavabo et miroir" loading="lazy" />
+            </div>
+            <div class="listing-shade"></div>
+            <div class="listing-tag">Studio</div>
+            <a class="see-more" href="/logement/studio-adidogome">Voir la fiche →</a>
+            <div class="listing-videos"><button type="button" data-video-src="/s-adidogome-video-1.mp4" data-video-title="Studio Adidogomé">▶ Vidéo</button></div>
+            <span class="gallery-count" data-gallery-count>1 / 8</span>
+            <button class="gallery-nav gallery-prev" type="button" data-gallery-prev aria-label="Photo précédente">‹</button>
+            <button class="gallery-nav gallery-next" type="button" data-gallery-next aria-label="Photo suivante">›</button>
+            <div class="listing-info"><p>ADIDOGOMÉ</p><h3>Studio Adidogomé</h3><span>Studio · Coin salon · Cuisine équipée</span></div>
+            <button class="round-action" type="button" aria-label="Demander cet appartement" data-open-booking data-type="Studio Adidogomé">↗</button>
+          </article>
+          <article class="listing car-listing" data-category="voiture">
+            <img src="/voiture-ford-escape-bleu.jpg" alt="Ford Escape bleu vu de trois quarts" loading="lazy" />
+            <div class="listing-shade"></div>
+            <div class="listing-info-dark"><p>Voiture</p><h3>Ford Escape bleu</h3><span>Bleu</span></div>
+            <button class="round-action dark" type="button" aria-label="Demander : Ford Escape bleu" data-open-booking data-type="Ford Escape bleu">↗</button>
+          </article>
+          <article class="listing car-listing" data-category="voiture">
+            <img src="/voiture-ford-escape-beige.jpg" alt="Ford Escape beige vu de trois quarts" loading="lazy" />
+            <div class="listing-shade"></div>
+            <div class="listing-info-dark"><p>Voiture</p><h3>Ford Escape beige</h3><span>Beige</span></div>
+            <button class="round-action dark" type="button" aria-label="Demander : Ford Escape beige" data-open-booking data-type="Ford Escape beige">↗</button>
+          </article>
+          <article class="listing car-listing" data-category="voiture">
+            <img src="/voiture-ford-escape-gris.jpg" alt="Ford Escape gris foncé vu de face" loading="lazy" />
+            <div class="listing-shade"></div>
+            <div class="listing-info-dark"><p>Voiture</p><h3>Ford Escape gris foncé</h3><span>Gris foncé</span></div>
+            <button class="round-action dark" type="button" aria-label="Demander : Ford Escape gris foncé" data-open-booking data-type="Ford Escape gris foncé">↗</button>
+          </article>
+          <article class="listing car-listing" data-category="voiture">
+            <img src="/voiture-kia-sorento-noir.jpg" alt="Kia Sorento noir vu de trois quarts" loading="lazy" />
+            <div class="listing-shade"></div>
+            <div class="listing-info-dark"><p>Voiture</p><h3>Kia Sorento noir</h3><span>Noir</span></div>
+            <button class="round-action dark" type="button" aria-label="Demander : Kia Sorento noir" data-open-booking data-type="Kia Sorento noir">↗</button>
+          </article>
+          <article class="listing car-listing" data-category="voiture">
+            <img src="/voiture-ford-escape-dore.jpg" alt="Ford Escape doré, nouveau modèle, vu de trois quarts" loading="lazy" />
+            <div class="listing-shade"></div>
+            <div class="listing-info-dark"><p>Voiture</p><h3>Ford Escape doré</h3><span>Doré · Nouveau modèle</span></div>
+            <button class="round-action dark" type="button" aria-label="Demander : Ford Escape doré" data-open-booking data-type="Ford Escape doré">↗</button>
+          </article>
+          <article class="listing car-listing" data-category="voiture">
+            <img src="/voiture-ford-escape-blanc.jpg" alt="Ford Escape blanc, nouveau modèle, vu de face" loading="lazy" />
+            <div class="listing-shade"></div>
+            <div class="listing-info-dark"><p>Voiture</p><h3>Ford Escape blanc</h3><span>Blanc · Nouveau modèle</span></div>
+            <button class="round-action dark" type="button" aria-label="Demander : Ford Escape blanc" data-open-booking data-type="Ford Escape blanc">↗</button>
           </article>
           <article class="listing" data-category="voiture" data-gallery>
             <div class="gallery-track" data-gallery-track>
@@ -370,61 +760,71 @@
           <div><p class="eyebrow"><span></span> NOS LOGEMENTS</p><h2 id="appartements-title">Appartements, villas<br /><em>chambres et salons.</em></h2></div>
           <div class="filters" role="group" aria-label="Filtrer les photos des logements">
             <button class="filter active" type="button" data-photo-filter="all">Tout voir</button>
-            <button class="filter" type="button" data-photo-filter="villa">Villa</button>
-            <button class="filter" type="button" data-photo-filter="salon">Salons</button>
-            <button class="filter" type="button" data-photo-filter="chambre">Chambres</button>
-            <button class="filter" type="button" data-photo-filter="exterieur">Extérieurs</button>
+            <button class="filter" type="button" data-photo-filter="villa">Villas</button>
+            <button class="filter" type="button" data-photo-filter="appartement">Appartements</button>
+            <button class="filter" type="button" data-photo-filter="chambre-salon">Chambres salon</button>
+            <button class="filter" type="button" data-photo-filter="studio">Studios</button>
           </div>
         </div>
-        <div class="photo-grid" data-photo-grid>
-          <figure class="photo" data-type="villa exterieur"><img src="/villa-1.jpg" alt="Piscine bleue entourée de pelouse" loading="lazy" /><figcaption>Villa Piscine · Piscine</figcaption></figure>
-          <figure class="photo" data-type="villa exterieur"><img src="/villa-2.jpg" alt="Jardin avec pergola en bois et mur décoratif" loading="lazy" /><figcaption>Villa Piscine · Jardin</figcaption></figure>
-          <figure class="photo" data-type="villa exterieur"><img src="/villa-3.jpg" alt="Terrasse avec table, chaises et parasol" loading="lazy" /><figcaption>Villa Piscine · Terrasse</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/villa-4.jpg" alt="Salon avec canapés en cuir et télévision murale" loading="lazy" /><figcaption>Villa Piscine · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa"><img src="/villa-5.jpg" alt="Cuisine équipée avec lave-linge" loading="lazy" /><figcaption>Villa Piscine · Cuisine</figcaption></figure>
-          <figure class="photo" data-type="villa chambre"><img src="/villa-6.jpg" alt="Chambre avec lit jaune et boiseries" loading="lazy" /><figcaption>Villa Piscine · Chambre</figcaption></figure>
-          <figure class="photo" data-type="villa chambre"><img src="/villa-7.jpg" alt="Chambre avec lit en bois et éclairage violet" loading="lazy" /><figcaption>Villa Piscine · Chambre</figcaption></figure>
-          <figure class="photo" data-type="salon"><img src="/appart-1.jpg" alt="Salon avec canapés gris et coussins orange" loading="lazy" /><figcaption>Tokoin Wuiti · Salon</figcaption></figure>
-          <figure class="photo" data-type="salon"><img src="/appart-2.jpg" alt="Salon avec grand écran de télévision et étagères en bois" loading="lazy" /><figcaption>Tokoin Wuiti · Salon</figcaption></figure>
-          <figure class="photo" data-type="chambre"><img src="/appart-3.jpg" alt="Chambre avec lit beige et coussins jaunes" loading="lazy" /><figcaption>Tokoin Wuiti · Chambre</figcaption></figure>
-          <figure class="photo" data-type="chambre"><img src="/appart-4.jpg" alt="Chambre avec fauteuil orange et grande armoire" loading="lazy" /><figcaption>Tokoin Wuiti · Chambre</figcaption></figure>
-          <figure class="photo" data-type="chambre"><img src="/appart-5.jpg" alt="Chambre avec lit gris et plaid rouge" loading="lazy" /><figcaption>Tokoin Wuiti · Chambre</figcaption></figure>
-          <figure class="photo" data-type="exterieur"><img src="/appart-6.jpg" alt="Terrasse sur le toit avec vue dégagée" loading="lazy" /><figcaption>Tokoin Wuiti · Terrasse</figcaption></figure>
-          <figure class="photo" data-type="salon"><img src="/appart2-1.jpg" alt="Salon avec grand canapé d’angle gris et cuisine ouverte" loading="lazy" /><figcaption>Carrefour Agbémadon · Salon</figcaption></figure>
-          <figure class="photo" data-type="salon"><img src="/appart2-2.jpg" alt="Salon avec télévision murale et tapis bleu" loading="lazy" /><figcaption>Carrefour Agbémadon · Salon</figcaption></figure>
-          <figure class="photo" data-type="salon"><img src="/appart2-3.jpg" alt="Salon ouvert sur le balcon" loading="lazy" /><figcaption>Carrefour Agbémadon · Salon</figcaption></figure>
-          <figure class="photo" data-type="chambre"><img src="/appart2-4.jpg" alt="Chambre avec lit à housse bleue à papillons" loading="lazy" /><figcaption>Carrefour Agbémadon · Chambre</figcaption></figure>
-          <figure class="photo" data-type="chambre"><img src="/appart2-5.jpg" alt="Chambre avec lit fleuri, armoire et bureau" loading="lazy" /><figcaption>Carrefour Agbémadon · Chambre</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-apedokoe-01.jpg" alt="Salon avec canapé d’angle vert et plafond lumineux" loading="lazy" /><figcaption>Villa Apédokoè · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa"><img src="/v-apedokoe-02.jpg" alt="Cuisine avec plan de travail en granit noir et réfrigérateur" loading="lazy" /><figcaption>Villa Apédokoè · Cuisine</figcaption></figure>
-          <figure class="photo" data-type="villa chambre"><img src="/v-apedokoe-03.jpg" alt="Chambre avec lit à motifs fleuris" loading="lazy" /><figcaption>Villa Apédokoè · Chambre</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-apedokoe-04.jpg" alt="Salon lumineux ouvert sur l’entrée" loading="lazy" /><figcaption>Villa Apédokoè · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa exterieur"><img src="/v-apedokoe-09.jpg" alt="Façade de la villa et cour" loading="lazy" /><figcaption>Villa Apédokoè · Extérieur</figcaption></figure>
-          <figure class="photo" data-type="villa exterieur"><img src="/v-agbodrafo-01.jpg" alt="Vue aérienne de la piscine et du parking" loading="lazy" /><figcaption>Villa Agbodrafo · Extérieur</figcaption></figure>
-          <figure class="photo" data-type="villa chambre"><img src="/v-agbodrafo-02.jpg" alt="Chambre avec mur en bois et grands rideaux" loading="lazy" /><figcaption>Villa Agbodrafo · Chambre</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-agbodrafo-04.jpg" alt="Salon avec canapés en cuir blanc" loading="lazy" /><figcaption>Villa Agbodrafo · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa"><img src="/v-agbodrafo-06.jpg" alt="Cuisine noire ouverte sur le salon" loading="lazy" /><figcaption>Villa Agbodrafo · Cuisine</figcaption></figure>
-          <figure class="photo" data-type="villa exterieur"><img src="/v-agbodrafo-07.jpg" alt="Parking couvert et terrasse au bord de la piscine" loading="lazy" /><figcaption>Villa Agbodrafo · Extérieur</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-agbodrafo-08.jpg" alt="Grand salon avec sol en marbre vert" loading="lazy" /><figcaption>Villa Agbodrafo · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-klikame-01.jpg" alt="Salon avec canapé crème et mur TV doré" loading="lazy" /><figcaption>Villa Klikamé · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa chambre"><img src="/v-klikame-02.jpg" alt="Chambre avec lit et climatiseur" loading="lazy" /><figcaption>Villa Klikamé · Chambre</figcaption></figure>
-          <figure class="photo" data-type="villa"><img src="/v-klikame-03.jpg" alt="Cuisine équipée en bois clair" loading="lazy" /><figcaption>Villa Klikamé · Cuisine</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-klikame-05.jpg" alt="Salon et salle à manger" loading="lazy" /><figcaption>Villa Klikamé · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-yokoe-01.jpg" alt="Salon avec mur TV doré et salle à manger" loading="lazy" /><figcaption>Villa Yokoè · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-yokoe-02.jpg" alt="Salle à manger et coin salon" loading="lazy" /><figcaption>Villa Yokoè · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa"><img src="/v-yokoe-05.jpg" alt="Cuisine ouverte sur le salon" loading="lazy" /><figcaption>Villa Yokoè · Cuisine</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-zanguera-01.jpg" alt="Salon avec canapés vert et orange" loading="lazy" /><figcaption>Villa Zanguéra · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa"><img src="/v-zanguera-02.jpg" alt="Cuisine équipée avec plan de travail blanc" loading="lazy" /><figcaption>Villa Zanguéra · Cuisine</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-zanguera-03.jpg" alt="Salon avec mur TV" loading="lazy" /><figcaption>Villa Zanguéra · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa chambre"><img src="/v-zanguera-05.jpg" alt="Chambre avec grand lit" loading="lazy" /><figcaption>Villa Zanguéra · Chambre</figcaption></figure>
-          <figure class="photo" data-type="villa exterieur"><img src="/v-zanguera-08.jpg" alt="Entrée et terrasse couverte" loading="lazy" /><figcaption>Villa Zanguéra · Extérieur</figcaption></figure>
-          <figure class="photo" data-type="villa exterieur"><img src="/v-atilamonou-01.jpg" alt="Villa avec piscine, pelouse et balcon" loading="lazy" /><figcaption>Villa Atilamonou · Extérieur</figcaption></figure>
-          <figure class="photo" data-type="villa exterieur"><img src="/v-atilamonou-02.jpg" alt="Grande piscine et jardin" loading="lazy" /><figcaption>Villa Atilamonou · Extérieur</figcaption></figure>
-          <figure class="photo" data-type="villa chambre"><img src="/v-atilamonou-06.jpg" alt="Chambre avec télévision et salle d’eau" loading="lazy" /><figcaption>Villa Atilamonou · Chambre</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-atilamonou-07.jpg" alt="Grand salon avec canapés en cuir" loading="lazy" /><figcaption>Villa Atilamonou · Salon</figcaption></figure>
-          <figure class="photo" data-type="villa salon"><img src="/v-atilamonou-17.jpg" alt="Salon et salle à manger" loading="lazy" /><figcaption>Villa Atilamonou · Salon</figcaption></figure>
+        <div class="photo-grid" data-cover-grid>
+          <figure class="photo" data-type="appartement" data-cover="appartement-signature"><img src="/appart-1.jpg" alt="Salon avec canapés gris et coussins orange" loading="lazy" tabindex="0" role="button" /><figcaption>Appartement Signature<small>6 photos</small></figcaption></figure>
+          <figure class="photo" data-type="appartement" data-cover="appartement-confort"><img src="/appart2-1.jpg" alt="Salon avec grand canapé d’angle gris et cuisine ouverte" loading="lazy" tabindex="0" role="button" /><figcaption>Appartement Confort<small>5 photos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-piscine"><img src="/villa-1.jpg" alt="Piscine bleue entourée de pelouse" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Piscine<small>7 photos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-apedokoe"><img src="/v-apedokoe-01.jpg" alt="Salon avec canapé d’angle vert et plafond lumineux" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Apédokoè<small>9 photos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-agbodrafo"><img src="/v-agbodrafo-01.jpg" alt="Vue aérienne de la piscine et du parking" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Agbodrafo<small>10 photos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-klikame"><img src="/v-klikame-01.jpg" alt="Salon avec canapé crème et mur TV doré" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Klikamé<small>10 photos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-yokoe"><img src="/v-yokoe-01.jpg" alt="Salon avec mur TV doré et salle à manger" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Yokoè<small>14 photos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-zanguera"><img src="/v-zanguera-01.jpg" alt="Salon avec canapés vert et orange" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Zanguéra<small>8 photos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-atilamonou"><img src="/v-atilamonou-01.jpg" alt="Villa avec piscine, pelouse et balcon" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Atilamonou<small>18 photos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-avedji"><img src="/v-avedji-01.jpg" alt="Façade de la villa avec piscine et allée" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Avédji<small>11 photos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-agoe"><img src="/v-agoe-01.jpg" alt="Piscine et jardin avec palmiers" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Agoè<small>2 photos · 2 vidéos</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-duplex-avedji"><img src="/v-duplex-01.jpg" alt="Salle de jeux avec billard orange" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Duplex Avédji<small>6 photos · 1 vidéo</small></figcaption></figure>
+          <figure class="photo" data-type="villa" data-cover="villa-assiyeye"><img src="/v-assiyeye-01.jpg" alt="Salon avec canapé d’angle orange" loading="lazy" tabindex="0" role="button" /><figcaption>Villa Assiyéyé<small>6 photos · 1 vidéo</small></figcaption></figure>
+          <figure class="photo" data-type="appartement" data-cover="appartement-togo-2000"><img src="/a-togo2000-01.jpg" alt="Salon avec canapé bleu et mur TV en bois" loading="lazy" tabindex="0" role="button" /><figcaption>Appartement Togo 2000<small>9 photos</small></figcaption></figure>
+          <figure class="photo" data-type="appartement" data-cover="appartement-adidogome"><img src="/a-adidogome-01.jpg" alt="Salon avec canapés framboise et plafond lumineux" loading="lazy" tabindex="0" role="button" /><figcaption>Appartement Adidogomé<small>5 photos</small></figcaption></figure>
+          <figure class="photo" data-type="appartement" data-cover="appartement-entreprise-union"><img src="/a-union3-01.jpg" alt="Grand salon avec canapés beiges et télévision" loading="lazy" tabindex="0" role="button" /><figcaption>Appartement Entreprise Union<small>8 photos · 1 vidéo</small></figcaption></figure>
+          <figure class="photo" data-type="chambre-salon" data-cover="chambre-salon-union"><img src="/a-union1-01.jpg" alt="Salon avec télévision et canapé marron" loading="lazy" tabindex="0" role="button" /><figcaption>Chambre Salon Union<small>5 photos · 1 vidéo</small></figcaption></figure>
+          <figure class="photo" data-type="chambre-salon" data-cover="chambre-salon-telessou"><img src="/a-telessou-01.jpg" alt="Salon avec lustre, télévision et canapé gris" loading="lazy" tabindex="0" role="button" /><figcaption>Chambre Salon Télessou<small>9 photos · 1 vidéo</small></figcaption></figure>
+          <figure class="photo" data-type="chambre-salon" data-cover="chambre-salon-adidoadin"><img src="/a-adidoadin-01.jpg" alt="Salon avec canapés beiges et table ronde" loading="lazy" tabindex="0" role="button" /><figcaption>Chambre Salon Adidoadin<small>6 photos · 1 vidéo</small></figcaption></figure>
+          <figure class="photo" data-type="chambre-salon" data-cover="chambre-salon-ebomaf"><img src="/a-ebomaf-01.jpg" alt="Chambre avec lit et éclairage bleu" loading="lazy" tabindex="0" role="button" /><figcaption>Chambre Salon Ebomaf<small>10 photos</small></figcaption></figure>
+          <figure class="photo" data-type="chambre-salon" data-cover="chambre-salon-vip"><img src="/a-vip-01.jpg" alt="Salle de cinéma avec grand écran et plafond étoilé" loading="lazy" tabindex="0" role="button" /><figcaption>Chambre Salon VIP<small>12 photos</small></figcaption></figure>
+          <figure class="photo" data-type="chambre-salon" data-cover="chambre-salon-djidjole"><img src="/a-djidjole-01.jpg" alt="Salon avec fauteuils bleus et canapés gris" loading="lazy" tabindex="0" role="button" /><figcaption>Chambre Salon Djidjolé<small>6 photos</small></figcaption></figure>
+          <figure class="photo" data-type="studio" data-cover="studio-leo-2000"><img src="/s-leo2000-01.jpg" alt="Coin salon avec télévision murale" loading="lazy" tabindex="0" role="button" /><figcaption>Studio Léo 2000<small>5 photos · 1 vidéo</small></figcaption></figure>
+          <figure class="photo" data-type="studio" data-cover="studio-limousine"><img src="/s-limousine-01.jpg" alt="Vue d’ensemble du studio" loading="lazy" tabindex="0" role="button" /><figcaption>Studio Limousine<small>5 photos</small></figcaption></figure>
+          <figure class="photo" data-type="studio" data-cover="studio-totsi"><img src="/s-totsi-01.jpg" alt="Studio avec lit, canapé et plafond lumineux" loading="lazy" tabindex="0" role="button" /><figcaption>Studio Totsi<small>6 photos · 1 vidéo</small></figcaption></figure>
+          <figure class="photo" data-type="studio" data-cover="studio-adidogome"><img src="/s-adidogome-01.jpg" alt="Studio avec lit bleu et plafond lumineux" loading="lazy" tabindex="0" role="button" /><figcaption>Studio Adidogomé<small>8 photos · 1 vidéo</small></figcaption></figure>
         </div>
         <div class="photo-cta"><button class="button button-dark" type="button" data-open-booking data-type="Appartement ou villa">Demander une disponibilité <span aria-hidden="true">↗</span></button></div>
+      </section>
+
+      <section class="collection section container photo-section" id="quartiers" aria-labelledby="quartiers-title">
+        <div class="collection-top">
+          <div><p class="eyebrow"><span></span> OÙ SÉJOURNER</p><h2 id="quartiers-title">Nos quartiers<br /><em>sur la carte.</em></h2></div>
+        </div>
+        <div class="map-layout">
+          <div class="map-places" role="group" aria-label="Choisir un quartier">
+            <button class="map-place active" type="button" data-place="Adidoadin">Adidoadin<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Adidogomé">Adidogomé<small>6 logements</small></button>
+            <button class="map-place" type="button" data-place="Agbémadon">Agbémadon<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Agbodrafo">Agbodrafo<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Agoè">Agoè<small>2 logements</small></button>
+            <button class="map-place" type="button" data-place="Apédokoè">Apédokoè<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Atikoumé">Atikoumé<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Avédji">Avédji<small>4 logements</small></button>
+            <button class="map-place" type="button" data-place="Djidjolé">Djidjolé<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Entreprise de l’Union">Entreprise de l’Union<small>2 logements</small></button>
+            <button class="map-place" type="button" data-place="Klikamé">Klikamé<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Togo 2000">Togo 2000<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Tokoin Wuiti">Tokoin Wuiti<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Totsi">Totsi<small>1 logement</small></button>
+            <button class="map-place" type="button" data-place="Zanguéra">Zanguéra<small>1 logement</small></button>
+          </div>
+          <div class="map-frame">
+            <iframe data-map title="Carte du quartier" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <button class="button button-gold" type="button" data-map-search>Voir les logements <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <p class="form-privacy">La carte montre le quartier. L’adresse exacte vous est donnée par notre équipe.</p>
       </section>
 
       <section class="collection section container photo-section" id="voitures" aria-labelledby="voitures-title">
@@ -432,10 +832,17 @@
           <div><p class="eyebrow"><span></span> NOS VÉHICULES</p><h2 id="voitures-title">Des voitures<br /><em>pour chaque trajet.</em></h2></div>
         </div>
         <div class="photo-grid cars" data-photo-grid>
+          <figure class="photo" data-type="voiture"><img src="/voiture-ford-escape-bleu-carre.jpg" alt="Ford Escape bleu vu de trois quarts" loading="lazy" /><figcaption>Ford Escape bleu</figcaption></figure>
+          <figure class="photo" data-type="voiture"><img src="/voiture-ford-escape-beige-carre.jpg" alt="Ford Escape beige vu de trois quarts" loading="lazy" /><figcaption>Ford Escape beige</figcaption></figure>
+          <figure class="photo" data-type="voiture"><img src="/voiture-ford-escape-gris-carre.jpg" alt="Ford Escape gris foncé vu de face" loading="lazy" /><figcaption>Ford Escape gris foncé</figcaption></figure>
+          <figure class="photo" data-type="voiture"><img src="/voiture-kia-sorento-noir-carre.jpg" alt="Kia Sorento noir vu de trois quarts" loading="lazy" /><figcaption>Kia Sorento noir</figcaption></figure>
+          <figure class="photo" data-type="voiture"><img src="/voiture-ford-escape-dore-carre.jpg" alt="Ford Escape doré, nouveau modèle, vu de trois quarts" loading="lazy" /><figcaption>Ford Escape doré</figcaption></figure>
+          <figure class="photo" data-type="voiture"><img src="/voiture-ford-escape-blanc-carre.jpg" alt="Ford Escape blanc, nouveau modèle, vu de face" loading="lazy" /><figcaption>Ford Escape blanc</figcaption></figure>
           <figure class="photo" data-type="voiture"><img src="/voiture-1.jpg" alt="Voiture blanche portière ouverte" loading="lazy" /><figcaption>Voiture blanche · portière ouverte</figcaption></figure>
           <figure class="photo" data-type="voiture"><img src="/voiture-2.jpg" alt="Pick-up noir" loading="lazy" /><figcaption>Pick-up noir</figcaption></figure>
           <figure class="photo" data-type="voiture"><img src="/voiture-3.jpg" alt="SUV coupé gris métallisé" loading="lazy" /><figcaption>SUV coupé gris</figcaption></figure>
         </div>
+        <p class="form-privacy">Ford Escape et Kia Sorento : le décor de garage a été ajouté autour des voitures, qui sont montrées telles quelles.</p>
         <div class="photo-cta"><button class="button button-dark" type="button" data-open-booking data-type="Location de voiture">Réserver une voiture <span aria-hidden="true">↗</span></button></div>
       </section>
 
@@ -524,22 +931,30 @@
       </section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-grid"><a class="brand brand-footer" href="#accueil"><img class="brand-logo" src="appart-by-japhet-logo.jpg" alt="" /><span><strong>Appart</strong> by Japhet<small>IMMOBILIER · MOBILITÉ</small></span></a><p>Des espaces et des trajets choisis avec soin, à Lomé.</p><div><a href="#services">Services</a><a href="#collection">Offres</a><a href="/formation">Formations</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div><p class="copyright">© <span data-year></span> Appart by Japhet.<br />Tous droits réservés.</p></div></footer>
+    <footer class="site-footer"><div class="container footer-grid"><a class="brand brand-footer" href="#accueil"><img class="brand-logo" src="/appart-by-japhet-logo.jpg" alt="" /><span><strong>Appart</strong> by Japhet<small>IMMOBILIER · MOBILITÉ</small></span></a><p>Des espaces et des trajets choisis avec soin, à Lomé.</p><div><a href="#services">Services</a><a href="#collection">Offres</a><a href="/formation">Formations</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div><p class="copyright">© <span data-year></span> Appart by Japhet.<br />Tous droits réservés.</p></div></footer>
 
     <button class="chat-button" type="button" data-open-chat aria-label="Ouvrir la discussion avec un conseiller"><span class="chat-pulse"></span><span aria-hidden="true">✦</span><span>Discuter avec nous</span></button>
+
+    <dialog class="dialog video-dialog listing-video-dialog" data-listing-video aria-label="Vidéo du logement">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button>
+      <p class="video-dialog-title" data-listing-video-title></p>
+      <video controls playsinline preload="none"></video>
+    </dialog>
 
     <dialog class="dialog lightbox" data-lightbox aria-label="Photo en grand">
       <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button>
       <img data-lightbox-img src="" alt="" />
+      <video data-lightbox-video controls playsinline preload="none" hidden></video>
       <button class="gallery-nav gallery-prev" type="button" data-lightbox-prev aria-label="Photo précédente">‹</button>
       <button class="gallery-nav gallery-next" type="button" data-lightbox-next aria-label="Photo suivante">›</button>
       <span class="gallery-count" data-lightbox-count></span>
+      <a class="lightbox-link" data-lightbox-link hidden>Voir la fiche →</a>
     </dialog>
 
-    <dialog class="dialog" data-chat-dialog aria-labelledby="chat-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button><div class="dialog-intro"><img class="chat-logo" src="appart-by-japhet-logo.jpg" alt="Appart by Japhet" /><p>APPART BY JAPHET</p><h2 id="chat-title">Bonjour 👋<br />Comment pouvons-nous vous aider ?</h2><span class="online"><i></i> En ligne sur WhatsApp</span></div><form data-chat-form><label>Votre nom<input type="text" name="name" required maxlength="100" placeholder="Votre nom" /></label><label>Votre message<textarea name="message" rows="4" required maxlength="1500" placeholder="Écrivez votre message…"></textarea></label><div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div><button class="button button-gold" type="submit">Démarrer la discussion <span aria-hidden="true">↗</span></button><a class="email-option" href="mailto:appartbyjaphet@gmail.com?subject=Demande%20Appart%20by%20Japhet">Ou nous écrire par e-mail →</a></form></dialog>
+    <dialog class="dialog" data-chat-dialog aria-labelledby="chat-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button><div class="dialog-intro"><img class="chat-logo" src="/appart-by-japhet-logo.jpg" alt="Appart by Japhet" /><p>APPART BY JAPHET</p><h2 id="chat-title">Bonjour 👋<br />Comment pouvons-nous vous aider ?</h2><span class="online"><i></i> En ligne sur WhatsApp</span></div><form data-chat-form><label>Votre nom<input type="text" name="name" required maxlength="100" placeholder="Votre nom" /></label><label>Votre message<textarea name="message" rows="4" required maxlength="1500" placeholder="Écrivez votre message…"></textarea></label><div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div><button class="button button-gold" type="submit">Démarrer la discussion <span aria-hidden="true">↗</span></button><a class="email-option" href="mailto:appartbyjaphet@gmail.com?subject=Demande%20Appart%20by%20Japhet">Ou nous écrire par e-mail →</a></form></dialog>
 
-    <dialog class="dialog booking-dialog" data-booking-dialog aria-labelledby="booking-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button><p class="eyebrow"><span></span> DEMANDE DE DISPONIBILITÉ</p><h2 id="booking-title">Préparons votre<br /><em>prochain projet.</em></h2><form data-booking-form><input type="hidden" name="type" /><label>Votre nom<input type="text" name="name" required maxlength="100" placeholder="Votre nom" /></label><label>Votre téléphone<input type="tel" name="phone" required maxlength="40" placeholder="+228 XX XX XX XX" /></label><label>Durée souhaitée<select name="duration"><option>24 heures</option><option>3 jours</option><option>1 semaine</option><option>1 mois ou plus</option><option>À définir</option></select></label><div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div><button class="button button-dark" type="submit">Demander sur WhatsApp <span aria-hidden="true">↗</span></button><p class="form-privacy">Votre nom et votre numéro servent uniquement à répondre à votre demande.</p></form></dialog>
+    <dialog class="dialog booking-dialog" data-booking-dialog aria-labelledby="booking-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button><p class="eyebrow"><span></span> DEMANDE DE DISPONIBILITÉ</p><h2 id="booking-title">Préparons votre<br /><em>prochain projet.</em></h2><form data-booking-form><input type="hidden" name="type" /><label>Votre nom<input type="text" name="name" required maxlength="100" placeholder="Votre nom" /></label><label>Votre téléphone<input type="tel" name="phone" required maxlength="40" placeholder="+228 XX XX XX XX" /></label><div class="booking-dates" data-booking-dates><label>Arrivée<input type="date" name="arrivee" /></label><label>Départ<input type="date" name="depart" /></label></div><p class="booking-estimate" data-booking-estimate role="status" hidden></p><label data-booking-duration>Durée souhaitée<select name="duration"><option>24 heures</option><option>3 jours</option><option>1 semaine</option><option>1 mois ou plus</option><option>À définir</option></select></label><div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div><button class="button button-dark" type="submit">Demander sur WhatsApp <span aria-hidden="true">↗</span></button><p class="form-privacy">Votre nom et votre numéro servent uniquement à répondre à votre demande.</p></form></dialog>
 
-    <script src="app.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>

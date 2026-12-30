@@ -26,3 +26,9 @@ Le site n'a aucune dépendance à installer : ouvrez simplement `index.html` dan
 3. Vercel reconnaît automatiquement le site statique et le publie.
 
 Le site n'utilise ni base de données ni serveur. Si vous souhaitez une messagerie enregistrée sur le site (historique des discussions, réponses depuis un tableau de bord, comptes utilisateurs), il faudra ajouter un backend sécurisé.
+
+## Fiches des logements et version anglaise
+
+Les pages des dossiers `logement/` et `en/`, ainsi que `sitemap.xml` et `robots.txt`, sont fabriquées à partir de `index.html`. Ne les modifiez pas à la main : après un changement dans `index.html`, lancez `node outils/generer-pages.mjs`. Les traductions sont dans `outils/traductions-en.json` ; la commande signale les textes qui n'ont pas encore de traduction.
+
+Les prix et la disponibilité viennent de l'espace admin : aucune page n'est à refaire quand ils changent.
