@@ -244,13 +244,17 @@ const isoDate = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).p
 const addDays = (iso, days) => { const [y, m, d] = iso.split('-').map(Number); return isoDate(new Date(y, m - 1, d + days)); };
 const showDate = (iso) => iso.split('-').reverse().join('/');
 let minNights = 1;
+let byDay = false; // les voitures se louent en jours, les logements en nuits
+const countUnits = (n) => (byDay
+  ? tr(`${n} jour${n > 1 ? 's' : ''}`, `${n} day${n > 1 ? 's' : ''}`)
+  : tr(`${n} nuit${n > 1 ? 's' : ''}`, `${n} night${n > 1 ? 's' : ''}`));
 
 const nightsChosen = () => (arrival.value && departure.value ? Math.round((Date.parse(departure.value) - Date.parse(arrival.value)) / DAY) : 0);
 const refreshBooking = () => {
   departure.min = addDays(arrival.value || isoDate(new Date()), minNights);
   const nights = nightsChosen();
   departure.setCustomValidity(arrival.value && departure.value && nights < minNights
-    ? tr(`Choisissez un départ au moins ${minNights} nuit${minNights > 1 ? 's' : ''} après l’arrivée.`, `Please choose a departure at least ${minNights} night${minNights > 1 ? 's' : ''} after arrival.`)
+    ? tr(`Choisissez un départ au moins ${countUnits(minNights)} après l’arrivée.`, `Please choose a departure at least ${countUnits(minNights)} after arrival.`)
     : '');
   arrival.required = Boolean(departure.value);
   departure.required = Boolean(arrival.value);
@@ -258,9 +262,11 @@ const refreshBooking = () => {
   const row = listingRows.get(keyOf(bookingForm.elements.type.value));
   const price = readPrice(row?.price_text);
   const lines = [];
-  if (minNights > 1) lines.push(tr(`Séjour de ${minNights} nuits minimum.`, `Minimum stay: ${minNights} nights.`));
+  if (minNights > 1) lines.push(byDay
+    ? tr(`Location de ${countUnits(minNights)} minimum.`, `Minimum rental: ${countUnits(minNights)}.`)
+    : tr(`Séjour de ${countUnits(minNights)} minimum.`, `Minimum stay: ${countUnits(minNights)}.`));
   if (nights >= minNights && nights > 0) {
-    const count = tr(`${nights} nuit${nights > 1 ? 's' : ''}`, `${nights} night${nights > 1 ? 's' : ''}`);
+    const count = countUnits(nights);
     if (price?.perNight) {
       const other = converted(price.amount * nights);
       lines.push(`${count} × ${formatNumber(price.amount)} FCFA = ${formatNumber(price.amount * nights)} FCFA${other ? ` (${other})` : ''}. ${tr('Estimation à confirmer par notre équipe.', 'Estimate, to be confirmed by our team.')}`);
@@ -276,7 +282,13 @@ document.querySelectorAll('[data-open-booking]').forEach((button) => button.addE
   const type = button.dataset.type || 'Demande d’information';
   bookingForm.elements.type.value = type;
   const land = /terrain/i.test(type);
-  minNights = Number(button.closest('[data-min-nuits]')?.dataset.minNuits) || 1;
+  const minDays = Number(button.closest('[data-min-jours]')?.dataset.minJours) || 0;
+  byDay = minDays > 0;
+  minNights = minDays || Number(button.closest('[data-min-nuits]')?.dataset.minNuits) || 1;
+  const [stayShort, carShort] = ['stay', 'car'].map((kind) => bookingForm.querySelector(`[data-${kind}-short]`));
+  stayShort.hidden = stayShort.disabled = byDay;
+  carShort.hidden = carShort.disabled = !byDay;
+  if (bookingForm.elements.duration.selectedOptions[0]?.disabled !== false) (byDay ? carShort : stayShort).selected = true;
   bookingForm.querySelector('[data-booking-dates]').hidden = land;
   if (land) { arrival.value = ''; departure.value = ''; }
   arrival.min = isoDate(new Date());
@@ -298,7 +310,7 @@ bookingForm.addEventListener('submit', (event) => {
   const data = new FormData(event.currentTarget);
   if (data.get('website')) return;
   const nights = nightsChosen();
-  const duration = nights > 0 ? `${showDate(arrival.value)} → ${showDate(departure.value)} (${nights} ${tr('nuit', 'night')}${nights > 1 ? 's' : ''})` : data.get('duration');
+  const duration = nights > 0 ? `${showDate(arrival.value)} → ${showDate(departure.value)} (${countUnits(nights)})` : data.get('duration');
   saveLead({ source: 'reservation', name: data.get('name'), phone: data.get('phone'), service: data.get('type'), duration });
   openWhatsapp(tr(`Bonjour Appart by Japhet, je souhaite demander une disponibilité.\n\nService : ${data.get('type')}\nDurée : ${duration}\nNom : ${data.get('name')}\nTéléphone : ${data.get('phone')}`, `Hello Appart by Japhet, I would like to check availability.\n\nService: ${data.get('type')}\nStay: ${duration}\nName: ${data.get('name')}\nPhone: ${data.get('phone')}`));
 });

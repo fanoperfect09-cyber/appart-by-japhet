@@ -173,6 +173,7 @@ const rules = [
   [/^(\d+) logements?$/, (n) => `${n} home${n > 1 ? 's' : ''}`],
   [/^(\d+) nuits$/, (n) => `${n} nights`],
   [/^(\d+) nuits minimum$/, (n) => `${n}-night minimum`],
+  [/^(\d+) jours minimum$/, (n) => `${n}-day minimum`],
   [/^Jusqu’à ([\d.]+) FCFA$/, (n) => `Up to ${n} FCFA`],
   [/^▶ Vidéo ?(\d*)$/, (n) => `▶ Video${n ? ` ${n}` : ''}`],
 ];
